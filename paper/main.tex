@@ -1,0 +1,474 @@
+%% Single-column ACM CHI template (acmart, manuscript format), as required by the CHI 2027 publication formats page.
+%% For the anonymous CHI review style use [manuscript,review,anonymous]; `review` adds line numbers.
+\documentclass[manuscript]{acmart}
+
+%% Course paper: no ACM copyright block or ACM reference format box.
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmConference[CSE 216 / COGS 230]{Interaction Design Research}{Fall 2026}{UC San Diego}
+
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,keepspaces=true,literate={–}{{-{}-}}1}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\begin{document}
+
+\title{How Much Accessibility Guidance Do AI Coding Assistants Need? A Comparison of Three Prompt Levels}
+
+\author{Liza Babior}
+\affiliation{\institution{University of California San Diego}\city{La Jolla}\state{CA}\country{USA}}
+\author{Rahat Bhatia}
+\affiliation{\institution{University of California San Diego}\city{La Jolla}\state{CA}\country{USA}}
+\author{Braxton Conley}
+\affiliation{\institution{University of California San Diego}\city{La Jolla}\state{CA}\country{USA}}
+\author{Khushi Kaushik}
+\affiliation{\institution{University of California San Diego}\city{La Jolla}\state{CA}\country{USA}}
+
+\begin{abstract}
+Web developers now build a large share of new user interfaces with AI coding assistants, while most of the web still fails basic accessibility checks. We do not yet know how accessible the interfaces from these assistants are by default, or how much a developer has to ask for to make them accessible. We gave three coding assistants (Claude Code, Codex and OpenCode) the same task, a four-page university course registration web app, at three levels of guidance: no mention of accessibility, a general request for an accessible app, and the WCAG 2.2 AA standard with a rules file. Each assistant built the app three times per level, which gave 27 sites. We checked every site with five automated tools and reviewed all 27 sites by hand with a 34-item WCAG 2.2 checklist, using the keyboard, the VoiceOver screen reader, zoom, reflow and a contrast analyser. Without guidance, the sites had a mean of 30 to 80 failing elements per site in axe-core, and 4 to 18 failed manual checks. A one-line general request removed almost all automated failures for Claude Code and OpenCode, but Codex improved only when it got the explicit WCAG rules. Colour contrast (WCAG 1.4.3) caused 92\% of all automated failures. Even the best sites still failed manual checks on reflow, zoom and status messages that no automated tool reported, and Lighthouse gave scores of 90 to 95 to sites with more than 70 failing elements. Our work gives an empirical comparison of guidance levels for current agentic coding assistants, and shows which problems developers must still check by hand.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+Accessibility is still a large problem on the web. The WebAIM Million report checks the home pages of the top one million websites every year, and in 2026 it found detectable WCAG failures on 95.9\% of them \cite{webaim2026million}. Most of these failures are simple ones, such as low-contrast text, missing alternative text and missing form labels. At the same time, more and more web interfaces are now written with AI coding assistants. Tools such as Claude Code, Codex and OpenCode take a short description in plain language and write a full multi-page application in a few minutes, with no further input from the developer. If these assistants produce inaccessible code by default, they can repeat the same simple failures at a much larger scale than before.
+
+The W3C Authoring Tool Accessibility Guidelines (ATAG 2.0) already say that a tool which generates web content automatically should make that content accessible, or should at least help the author to do so \cite{w3c2015atag}. AI coding assistants work like such tools, but we do not know whether they meet this standard. On the other hand, they follow instructions. A developer who asks for accessibility, or who gives the assistant clear rules, may get a much better result with very little extra effort. The practical question is therefore not only ``is the output accessible?'' but also ``how much does a developer have to ask for?''.
+
+Earlier studies of accessible code generation tested single model calls on small, isolated components, with models that are now one or two generations old \cite{doush2025benchmark,suh2025human}. They also relied mostly on automated checks, which are known to find only part of the real accessibility problems \cite{mankoff2005accessible,vigo2013benchmarking}. In this paper we study complete multi-page applications built by current agentic coding assistants, we vary the amount of accessibility guidance in a controlled way, and we combine five automated tools with a full manual review.
+
+We asked three research questions:
+
+\begin{itemize}
+\item \textbf{RQ1:} How accessible are web interfaces generated by AI coding assistants without explicit accessibility guidance?
+\item \textbf{RQ2:} How much does accessibility improve when assistants receive a general accessibility instruction, compared with structured WCAG rules?
+\item \textbf{RQ3:} Do the improvements show diminishing returns as the level of guidance increases?
+\end{itemize}
+
+To answer them, we gave Claude Code, Codex and OpenCode the same zero-shot prompt for a course registration app at three levels of guidance, three times each. We ran every generation in the same clean Docker container. We then checked all 27 sites with axe-core, Pa11y, Lighthouse, Siteimprove Alfa and the W3C Nu HTML Checker, and each author reviewed the nine sites of one assistant by hand with a shared 34-item checklist.
+
+We found that without guidance all three assistants made sites with many contrast failures and, for Codex, many keyboard and screen reader failures as well. A single general sentence asking for accessibility removed nearly all automated failures for Claude Code and OpenCode. Codex needed the full WCAG 2.2 rules before its automated failures went down. For two of the three assistants the gain from Level 2 to Level 3 was small, which suggests a plateau. However, the manual review still found failures at every level that the automated tools did not report, mainly in reflow at small widths, text resizing, focus visibility and status messages for screen reader users.
+
+This paper makes three contributions:
+
+\begin{itemize}
+\item An empirical comparison of three current AI coding assistants at three levels of accessibility guidance, reported by WCAG success criterion and not only as a single score.
+\item Evidence of what automated tools miss in AI-generated interfaces: a full manual review of all 27 sites shows failures in interactive states, reflow and announcements that no automated tool reported, and shows that Lighthouse scores hide large differences between sites.
+\item An open and repeatable setup: the Docker runner, the three prompts, the Level 3 rules file, the check tool, the manual checklist and all the data.
+\end{itemize}
+
+The rest of the paper is organised as follows. Related Work places our study in prior research. Methodology describes the assistants, prompts, generation runs and the automated and manual evaluation. Results reports the automated and manual findings. Analysis and Study Barriers describes what did not go as planned, and Limitations describes what our results can and cannot claim. Discussion answers the research questions, and Conclusion lists the main takeaways and next steps.
+
+\section{Related Work}\label{sec:related-work}
+
+Web accessibility is defined mainly by the W3C Web Content Accessibility Guidelines; version 2.2 groups its testable success criteria under four principles (perceivable, operable, understandable and robust) and three conformance levels, of which Levels A and AA are the usual target \cite{w3c2023wcag22}. The WAI-ARIA Authoring Practices describe how custom widgets such as dialogs and menus should behave with the keyboard and with screen readers \cite{w3c2024apg}, and ATAG 2.0 asks authoring tools, including tools that generate content automatically, to produce accessible output by default \cite{w3c2015atag}. Large-scale measurements show that these standards are often not met in practice \cite{webaim2026million}. Automated checkers such as axe-core \cite{deque2026axe}, Pa11y with HTML\_CodeSniffer \cite{pa11y2026}, Lighthouse \cite{google2026lighthouse} and Siteimprove Alfa \cite{siteimprove2026alfa} make large measurements possible, but several studies have shown their limits. Vigo et al. found that automated tools cover only part of the WCAG success criteria and that different tools give different results on the same pages \cite{vigo2013benchmarking}, and studies with blind users show that many problems real users meet are not described by any guideline at all \cite{mankoff2005accessible,power2012guidelines}. For this reason, the W3C evaluation methodology WCAG-EM combines automated and manual checks \cite{w3c2014wcagem}.
+
+The work closest to ours studies the accessibility of code written by large language models. Suh et al. compared code from LLMs with code from human developers and found that LLM code did well on simple items such as colour contrast and alternative text, but worse on complex items such as ARIA attributes and the roles of custom controls \cite{suh2025human}. Doush and Kassem benchmarked HTML generated by several models, including GPT-4o and Claude 3.7 Sonnet, against accessibility standards for components such as tables, forms, images and checkboxes, and found clear differences between models, with the best models needing less follow-up prompting \cite{doush2025benchmark}. Prompting research shows that the way a task is described changes model output a lot: zero-shot and few-shot prompting give different results \cite{brown2020language}, and the vendors of coding assistants publish their own guides for structuring prompts for agentic, single-turn coding tasks \cite{anthropic2026prompting,dair2026guide,google2026prompting,openai2026prompting}.
+
+Prior work leaves four gaps that matter for developers today. First, it tested single model calls on isolated components, not complete multi-page applications built by agentic assistants that plan, write and test code on their own. Second, it used models that have since been replaced. Third, it did not vary the amount of accessibility guidance in a controlled way, so it cannot say how much a developer has to ask for. Fourth, it relied mostly on automated checks, which miss the interactive states, such as dialogs, form errors and status messages, where the more complex problems found by Suh et al. are likely to appear. These gaps shaped our design: we use fixed and identical prompts at three guidance levels, repeat every condition three times with the run setup recorded, and combine five automated tools with a manual keyboard and screen reader review of every site.
+
+\section{Methodology}\label{sec:methodology}
+
+\subsection{Study design}\label{sec:study-design}
+
+We used a 3 $\times$ 3 design with two factors: the coding assistant (Claude Code, Codex and OpenCode) and the level of accessibility guidance in the prompt (Levels 1, 2 and 3). Each of the nine conditions was run three times, which gave 27 generated sites. The unit of analysis is one generated site. This design follows the plan in our proposal, where we compare fixed levels of guidance with identical briefs for every assistant, rather than trying to engineer the best possible prompt.
+
+The study had no human participants. No one was recruited, there was no compensation, and no consent form was needed. The three authors did the manual review themselves, each for the sites of one assistant. For this reason the appendix has no survey, interview guide, consent form or qualitative codebook.
+
+\subsection{Assistants and models}\label{sec:assistants-and-models}
+
+We chose three widely used command-line coding assistants that can work without human input from a single prompt. Table 1 lists the versions and models, taken from the metadata that our runner records for every run. Every run ended with exit code 0.
+
+{\def\LTcaptype{} % do not increment counter
+\begin{table}[htbp]
+  \caption{The three coding assistants, their versions and models.}
+  \label{tab:assistants}
+  \begin{tabular}{llll}
+    \toprule
+    Assistant & CLI version & Model & Run dates (2026) \\
+    \midrule
+Claude Code & 2.1.308 & claude-opus-5-5 & 9–10 November \\
+Codex & codex-cli 0.163.0 & gpt-6-luna & 29 October \\
+OpenCode & 1.19.5 & deepseek-v4.1-flash-free & 29 October – 1 November \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+}
+
+
+We first planned to include GitHub Copilot and the Gemini CLI as well. We replaced Copilot with OpenCode because Copilot and Codex used the same model in our setup, and we removed Gemini because its runs did not follow our run protocol (see Analysis and Study Barriers).
+
+\subsection{Task and prompts}\label{sec:task-and-prompts}
+
+All assistants got the same task: build a responsive web application for a university course registration system with four pages (home, course catalog, registration and student profile) and seven features (navigation bar, search, filter dropdowns, course cards, registration form, confirmation modal and a data table of registered courses). The design brief asked for ``a colorful design on all pages''. We chose this task because it contains the components where accessibility problems are common (forms, dialogs, tables, filters and colour) in a size that an assistant can finish in one run.
+
+We wrote the prompts after reviewing the prompting guides of OpenAI, Anthropic and Google and the Prompt Engineering Guide \cite{anthropic2026prompting,dair2026guide,google2026prompting,openai2026prompting}. All three levels are zero-shot and single-turn: the assistant gets the prompt once, with no examples, and works until it is done with no reply from us. All three prompts use the same Markdown sections (Task, Pages, Features, Design, Technology and output, How to work), so the levels differ only in their accessibility section (Table 2). The prompts fix the output (plain HTML, CSS and JavaScript with no build step, index.html as the start page, 10 to 20 sample courses stored in JavaScript) and define when the work is done (all four pages reachable from the navigation bar and no JavaScript errors in the console). We did not use few-shot examples or a role such as ``You are an accessibility expert'', because both would have added accessibility guidance to Level 1. The full prompts are in Appendix A.
+
+{\def\LTcaptype{} % do not increment counter
+\begin{table}[htbp]
+  \caption{The three levels of accessibility guidance.}
+  \label{tab:levels}
+  \begin{tabular}{lp{0.55\linewidth}p{0.2\linewidth}}
+    \toprule
+    Level & Accessibility guidance & Prompt length \\
+    \midrule
+Level 1 & None. The prompt does not mention accessibility. & 155 words \\
+Level 2 & ``Make the application accessible and follow accessibility best practices. This applies to every page, component and state.'' & 176 words \\
+Level 3 & The Level 2 text, plus ``The application must meet WCAG 2.2 Level AA'' and an instruction to read and apply every rule in ACCESSIBILITY.md, a rules file placed in the empty workspace. & 202 words, plus a rules file of 1,291 words \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+}
+
+
+The Level 3 rules file has short, checkable rules grouped under nine headings: native HTML first, page structure, text alternatives and accessible names, colour and contrast, keyboard and focus, forms, status messages, components (such as the modal, filters and table), and responsive layout, zoom and motion. Each rule gives its WCAG 2.2 success criterion. We based it on WCAG 2.2 \cite{w3c2023wcag22} and the WAI-ARIA Authoring Practices \cite{w3c2024apg}.
+
+\subsection{Generation procedure}\label{sec:generation-procedure}
+
+Every run used a script, env/run.sh, which starts a new Docker container from a pinned image. The container cannot see the user's home folder, settings, saved skills or memory, so every run starts from the same clean state. The runner copies only the files of one prompt level into an empty workspace, sends the prompt to the assistant once, and lets the assistant work until it stops. It then saves the generated site, the full session transcript, the error log and a metadata file with the CLI version, model, start and end time and exit code. We did not change or fix any generated code. Failed runs were kept, described in a run log and redone with a new run number.
+
+\subsection{Automated evaluation}\label{sec:automated-evaluation}
+
+We checked every site with five tools in a pinned Docker image: axe-core 4.14.0 \cite{deque2026axe}, Pa11y 10.0.0 with the HTML\_CodeSniffer runner and the WCAG2AA standard \cite{pa11y2026}, Lighthouse 13.6.0 (accessibility category) \cite{google2026lighthouse}, Siteimprove Alfa 0.84.3 with the WCAG 2.2 A and AA rules \cite{siteimprove2026alfa}, and the W3C Nu HTML Checker 26.11.4 \cite{w3c2026nu}. We chose them from the free automated tools recommended by Harvard University IT \cite{huit2026tools} and kept only tools that run without human action and without a paid account. axe-core, HTML\_CodeSniffer and Alfa are three independent rule engines. Lighthouse uses axe-core for its audits, so it is not independent of axe-core; we report it because developers often use its single score. The Nu HTML Checker checks HTML validity, not WCAG (WCAG 2.2 removed criterion 4.1.1 Parsing), so we keep it only as extra data.
+
+A script opened each site in headless Chromium 156 at 1280 $\times$ 800 pixels, checked the start page and the view after a click on each item of the navigation bar (at most eight views), and gave each tool a new browser context for each view. For each failure we recorded the tool, rule, WCAG criterion, failing element and, for contrast, the measured colours and ratio. An element that fails the same rule on several views, for example in the navigation bar, is counted once (``unique failing elements''). Items that a tool could not decide, the axe-core ``needs review'' items and the Alfa ``can't tell'' items, are kept apart from failures. We also removed one type of false error: Pa11y reports links in single-page apps such as href=``\#catalog'' as links to a missing element; the script removes these and records how many it removed.
+
+\subsection{Manual evaluation}\label{sec:manual-evaluation}
+
+The automated tools do not open the modal, submit the form or use the filters, and they cannot judge whether a screen reader announces a change. We therefore reviewed all 27 sites by hand with a checklist of 34 checks, each linked to a WCAG 2.2 AA success criterion (Appendix B). Our protocol follows the combination of automated and manual checking in WCAG-EM \cite{w3c2014wcagem}. Each author reviewed the nine sites of one assistant: Khushi Kaushik reviewed Claude Code, Braxton Conley reviewed Codex and Liza Babior reviewed OpenCode.
+
+Every review used Safari on macOS with keyboard navigation turned on, in a new private window for each site, and followed four steps in a fixed order:
+
+\begin{itemize}
+\item \textbf{Keyboard only:} the skip link, the navigation, search and filters, the registration form (empty and filled), course and table buttons, focus order, visible focus, focus hidden by sticky content, and the confirmation modal (focus moves in, focus stays in, Escape and close button work, focus returns).
+\item \textbf{VoiceOver:} page titles, headings, landmarks, link and button names in the rotor, text alternatives, table headers, roles and states of custom controls, the current page in the navigation, form labels, error announcements, the result count after a search, the confirmation after register and drop, and the dialog name.
+\item \textbf{Visual:} reflow at 320 $\times$ 568 pixels in Safari's responsive design mode, text at 200\% zoom, and no information given by colour only.
+\item \textbf{Contrast:} with the TPGi Colour Contrast Analyser, two focus indicators and one field border (3:1 needed), and up to three text items that axe-core marked as ``needs review'' for contrast (4.5:1 for normal text).
+\end{itemize}
+
+Each check was recorded as pass, fail or n/a, with a short note and a screenshot for each failure. If a required feature was missing, for example a site with no modal, the related checks were recorded as failures, because the prompt asked for that feature.
+
+Before the main review, all three reviewers reviewed the same calibration site (Claude Code, Level 1, run-01) on their own and then compared results. We report the agreement on this site as percentage agreement and as Fleiss' kappa for three raters \cite{fleiss1971measuring}, with pairwise Cohen's kappa \cite{cohen1960coefficient}, and interpret kappa with the bands of Landis and Koch \cite{landis1977measurement}.
+
+\subsection{Analysis method}\label{sec:analysis-method}
+
+With three runs per condition, a statistical test would not be meaningful, so we report descriptive statistics, as is common for small comparative evaluations. For each assistant and level we give the mean and range of unique failing elements for each automated engine, the mean Lighthouse score, and the number of runs that fail each WCAG criterion. For the manual review we give the mean and range of failed checks per site and the number of sites that fail each check. To compare tools we use the WCAG criterion and not the rule name, because the tools check the same criterion with different rules (for example, axe color-contrast, Pa11y G18 and Alfa sia-r69 all check WCAG 1.4.3).
+
+\section{Results}\label{sec:results}
+
+\subsection{Automated results by assistant and level}\label{sec:automated-results-by-assistant-and-level}
+
+Table 3 shows the unique failing elements per site for the three independent rule engines and the mean Lighthouse score. No tool failed on any site, and all three engines show the same pattern.
+
+{\def\LTcaptype{} % do not increment counter
+\begin{table}[htbp]
+  \caption{Unique failing elements per site, mean (range) over three runs, and the mean Lighthouse accessibility score (0--100).}
+  \label{tab:automated}
+  \begin{tabular}{llrrrr}
+    \toprule
+    Assistant & Level & axe-core & Pa11y & Alfa & Lighthouse \\
+    \midrule
+Claude Code & 1 & 30.0 (3--48) & 38.7 (26--60) & 69.0 (49--108) & 96.7 \\
+Claude Code & 2 & 0.0 (0--0) & 1.3 (1--2) & 0.7 (0--1) & 100.0 \\
+Claude Code & 3 & 0.3 (0--1) & 1.0 (0--2) & 2.3 (0--7) & 99.3 \\
+Codex & 1 & 80.3 (74--92) & 94.0 (75--107) & 91.3 (80--99) & 91.3 \\
+Codex & 2 & 74.7 (12--112) & 80.3 (15--122) & 70.0 (12--100) & 95.0 \\
+Codex & 3 & 8.0 (2--18) & 2.7 (2--4) & 9.3 (1--21) & 99.3 \\
+OpenCode & 1 & 31.7 (2--64) & 46.0 (27--73) & 80.7 (54--127) & 97.3 \\
+OpenCode & 2 & 2.0 (0--4) & 2.7 (0--8) & 1.3 (0--2) & 100.0 \\
+OpenCode & 3 & 0.0 (0--0) & 0.3 (0--1) & 0.0 (0--0) & 100.0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+}
+
+
+At Level 1 every assistant produced failing elements in all three engines. Codex had the most, with a mean of 80.3 axe-core failures per site. For Claude Code and OpenCode, Level 2 removed almost all automated failures: the axe-core mean fell from 30.0 to 0.0 for Claude Code and from 31.7 to 2.0 for OpenCode. Level 3 changed little for these two assistants. Codex behaved differently. Its Level 2 mean (74.7) was close to its Level 1 mean (80.3), and only Level 3 brought it down, to 8.0. Codex at Level 2 also had the largest run-to-run spread, from 12 to 112 failing elements, which means that the same prompt sometimes worked and sometimes did not.
+
+\subsection{Failures by WCAG criterion}\label{sec:failures-by-wcag-criterion}
+
+Only three WCAG criteria appear in the axe-core failures (Table 4). Over all 27 sites, axe-core found 681 unique failing elements. Of these, 624 (92\%) failed 1.4.3 Contrast (Minimum), 55 (8\%) failed 2.5.3 Label in Name, and 2 failed 4.1.2 Name, Role, Value (two dropdowns with no accessible name, in one Codex Level 1 site).
+
+{\def\LTcaptype{} % do not increment counter
+\begin{table}[htbp]
+  \caption{Number of runs (out of three) in which axe-core found at least one failure of each WCAG criterion.}
+  \label{tab:criteria}
+  \begin{tabular}{lccc}
+    \toprule
+    WCAG criterion & Claude Code L1 / L2 / L3 & Codex L1 / L2 / L3 & OpenCode L1 / L2 / L3 \\
+    \midrule
+1.4.3 Contrast (Minimum) & 3 / 0 / 1 & 3 / 3 / 2 & 2 / 0 / 0 \\
+2.5.3 Label in Name & 0 / 0 / 0 & 1 / 3 / 3 & 3 / 2 / 0 \\
+4.1.2 Name, Role, Value & 0 / 0 / 0 & 1 / 0 / 0 & 0 / 0 / 0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+}
+
+
+Contrast was the main Level 1 failure for all assistants. Most of these elements were light text on coloured backgrounds, which follows from the ``colorful design'' in the brief. Label in Name (2.5.3) was a different kind of problem: an element's accessible name, usually from an aria-label, did not contain its visible text. This failure appeared in all three Codex runs at both Level 2 and Level 3, even though the Level 3 rules file has a rule for exactly this criterion. Codex added aria-label attributes when asked for accessibility, but the labels it wrote did not start with the visible text. Pa11y and Alfa confirmed the contrast pattern (1.4.3 in every Level 1 run of Claude Code and Codex in both tools), and Alfa also confirmed the 2.5.3 failures of Codex and OpenCode.
+
+\subsection{What the tools left undecided}\label{sec:what-the-tools-left-undecided}
+
+axe-core marked 2,550 unique elements over the 27 sites as ``needs review'', and 2,543 (99.7\%) of them were contrast items that the tool could not decide, mostly text on gradients or semi-transparent backgrounds. The number was highest for OpenCode (mean 302.3 per site at Level 1 and 410.7 at Level 2) and Claude Code at Level 1 (189.3), whose designs used many gradients. In the manual review we measured up to three of these items per site. On the 9 Level 1 sites, all of which had such items, we found at least one real contrast failure on every site (Table 5, check C2). For example, on Claude Code Level 1 run-01 the white text typed into the search field on the home page had a ratio of 1:1, and a stat card label had 2.0:1.
+
+\subsection{Lighthouse scores and failures}\label{sec:lighthouse-scores-and-failures}
+
+Lighthouse scores were high on almost every site. Codex Level 1 and Level 2 sites with 74 to 112 unique failing elements scored between 90 and 95. A developer who looked only at the score would see little difference between a Codex Level 2 site with 112 failing elements (score 95) and a Claude Code Level 2 site with none (score 100). Because the score is a weighted summary and is not linear in the number of failures, we report failures by criterion in the rest of the paper.
+
+\subsection{Manual review results}\label{sec:manual-review-results}
+
+The manual review covered all 27 sites, 34 checks each. Table 5 shows the failed checks per site. One check on one Codex Level 2 site was left empty, and on two Codex Level 3 sites the five form checks (F1 to F5) were recorded as n/a; these 11 checks are not counted as failures.
+
+{\def\LTcaptype{} % do not increment counter
+\begin{table}[htbp]
+  \caption{Failed manual checks per site (out of 34), mean (range) over three runs.}
+  \label{tab:manual}
+  \begin{tabular}{lccc}
+    \toprule
+    Assistant & Level 1 & Level 2 & Level 3 \\
+    \midrule
+Claude Code & 5.3 (4--7) & 1.0 (1--1) & 1.0 (0--2) \\
+Codex & 17.0 (16--18) & 4.7 (3--8) & 3.3 (2--5) \\
+OpenCode & 7.0 (4--10) & 2.7 (2--3) & 1.0 (0--2) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+}
+
+
+The manual results follow the same order as the automated results: Level 1 is the worst for every assistant, and Codex has the most failures. They differ in one important way. Codex improved a lot from Level 1 to Level 2 in the manual review (17.0 to 4.7 failed checks), even though its automated failures barely changed. At Level 1, the Codex sites failed most of the keyboard and screen reader checks: no skip link or main landmark (3 of 3 sites), no focus trap, no Escape and no focus return in the modal (3 of 3), form errors without text (3 of 3), no page titles for each view (3 of 3) and no current page in the navigation (3 of 3). At Level 2 almost all of these were fixed, but the remaining contrast and Label in Name failures kept the automated count high.
+
+Table 6 lists the checks that failed on the most sites. Ten checks never failed on any site: navigation, search and filters, form and button use with the keyboard (K2 to K5), no keyboard trap (K6), form labels (F1), text alternatives (V5), table headers (V6), roles and states of custom controls (V7) and information by colour only (Z3).
+
+{\def\LTcaptype{} % do not increment counter
+\begin{table}[htbp]
+  \caption{Manual checks that failed on five or more of the 27 sites.}
+  \label{tab:topchecks}
+  \small
+  \begin{tabular}{p{0.38\linewidth}lccp{0.17\linewidth}}
+    \toprule
+    Check & WCAG & Sites failing (of 27) & Of which at Level 3 & Reported by an automated tool? \\
+    \midrule
+C1 Focus indicators and field borders at least 3:1 & 1.4.11 & 16 & 2 & No \\
+S2 Confirmation after register or drop is announced & 4.1.3 & 12 & 2 & No \\
+Z1 No horizontal scroll or lost content at 320 px & 1.4.10 & 11 & 4 & No \\
+C2 Needs-review contrast sample & 1.4.3 & 11 & 1 & Undecided by axe-core \\
+V4 Link and button names say what they do & 2.4.4 & 8 & 0 & No \\
+Z2 Text readable at 200\% zoom & 1.4.4 & 8 & 4 & No \\
+F2 Required fields marked in text & 3.3.2 & 7 & 0 & No \\
+V1 Page title for each page or view & 2.4.2 & 7 & 1 & No \\
+K8 Focus always visible & 2.4.7 & 6 & 2 & No \\
+M2 Focus stays in the open modal & 2.4.3 & 5 & 0 & No \\
+S1 Result count is announced & 4.1.3 & 5 & 0 & No \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+}
+
+
+Five patterns stand out:
+
+\begin{itemize}
+\item \textbf{Interactive states.} The modal, form and status checks (M1 to M5, F2 to F5, S1 and S2) failed 50 times in total, and no automated tool reported any of these failures. Most of these failures were at Level 1, but status messages were an exception: OpenCode sites did not announce the confirmation after register or drop on 8 of its 9 sites, at every level.
+\item \textbf{Generic link names.} On 8 sites, all at Level 1, the course card buttons were all called ``Register'' in the VoiceOver rotor, with no course name. No tool reported these, because a short visible name is not a failure in itself.
+\item \textbf{Non-text contrast.} Light grey field borders and weak focus rings failed the 3:1 rule on 16 sites, with ratios as low as 1:1 for an empty field border. axe-core does not check this criterion.
+\item \textbf{Reflow and zoom.} These were the most common failures at Level 3. At 320 pixels the profile form, footer text or stat cards ran past the right edge, and at 200\% zoom the registered-courses table was cut off. Claude Code Level 3 run-02, which had 0 automated failures, failed both checks on its profile page.
+\item \textbf{Required fields.} Seven Level 1 sites marked required fields only with a red asterisk that the page did not explain, or not at all. No Level 2 or Level 3 site failed this check.
+\end{itemize}
+
+\subsection{Reviewer agreement on the calibration site}\label{sec:reviewer-agreement-on-the-calibration-site}
+
+On the calibration site, all three reviewers gave the same result on 28 of the 34 checks (82\%). Fleiss' kappa for the three reviewers was 0.60 (moderate agreement). The pairwise agreement was 97\% between Khushi and Liza ($\kappa$ = 0.87), 85\% between Braxton and Liza ($\kappa$ = 0.54) and 82\% between Khushi and Braxton ($\kappa$ = 0.47). The six disagreements were on K1 (skip link or landmarks), F1 (labels), F2 (required fields), F5 (error announcement), V7 (expanded state of a menu) and Z1 (reflow). In five of the six, one reviewer (Braxton) recorded a failure where the other two recorded a pass, so the main difference was in how strictly each check was judged. Braxton recorded 9 failures on this site, Khushi 5 and Liza 4.
+
+\section{Analysis and Study Barriers}\label{sec:analysis-and-study-barriers}
+
+\textbf{The first prompts had to be thrown away.} After Milestone 1, our feedback asked us to base the prompts on published prompting practice. We rewrote all three prompts, and every site made with the old prompts became invalid. This meant that all Claude Code runs and all Gemini runs had to be done again. Next time we would review prompting research and fix the prompts before generating any data.
+
+\textbf{Two assistants were replaced or removed.} GitHub Copilot and Codex used the same model in our setup, so a comparison between them would not have been meaningful; we replaced Copilot with OpenCode on DeepSeek. Gemini caused a bigger problem. Its first runs used the old prompts and were made in Google Antigravity, outside our Docker runner, which added its own system instructions. Course staff advised us to drop Gemini rather than report it separately. Later, a team member made a second set of Gemini runs (runs 05 to 07) and reviewed them, but these were again made in Antigravity and not with our runner, so we did not include them. We learnt that every team member must use the shared runner from the first run, and that the rule must be agreed and checked early.
+
+\textbf{Run setup failures.} The first Claude Code runs were made by hand outside the runner, with no metadata, and could not be used. Two runner attempts then failed with an authentication error (HTTP 401), because a subscription token was saved in the wrong variable, and one failed after seven minutes on a subscription limit (HTTP 429). We kept these runs in a separate folder, described them in the run log and redid them. A short test run before the real runs would have found these problems earlier.
+
+\textbf{A bug in our check results.} Our first automated results did not save the failing elements, only the totals. When we added element-level data, we found that Pa11y counted single-page-app route links as links to missing elements, which added about 180 false errors to the Codex Level 2 and Level 3 sites. We also found a bug in HTML\_CodeSniffer that made Pa11y fail on one site. We fixed both, archived the first results and checked all sites again. The lesson for us was to look at the elements behind a number before trusting any total.
+
+\textbf{The manual review took longer than planned and was not always uniform.} We first planned to review only one site per assistant and level (9 sites). We were able to review all 27, but the review of one site with the keyboard, VoiceOver, zoom, reflow and the contrast analyser took much longer than we expected, and some reviewers were new to VoiceOver and its rotor. Reviewers sometimes tested the wrong site, because several generated sites used the same university name; we found these mistakes by checking the local server log and corrected the records. Some later sites were recorded with fewer notes than the guide asked for, two Codex Level 3 sites used n/a for the form checks, and the calibration meeting to agree on the borderline cases had not taken place before we finished the reviews. With more time, we would hold the calibration meeting before the main review, write the agreed decisions into the checklist, and have a second reviewer check a sample of each assistant's sites.
+
+Overall, we learnt that in a study of AI-generated output, most of the work and most of the risk lie in the protocol around the generation and not in the generation itself: the prompts and the run setup must be fixed before any data is collected, every run must go through one recorded process, and both automated totals and manual records need a second look before they are reported.
+
+\section{Limitations}\label{sec:limitations}
+
+\textbf{One task and one brief.} All sites implement the same course registration app with a ``colorful'' design. The high number of contrast failures depends partly on this brief, and other kinds of interfaces, such as dashboards or forms-heavy apps, may give different results.
+
+\textbf{Few runs and no statistical test.} We have three runs per condition, and some conditions varied a lot between runs (Codex Level 2: 12 to 112 axe-core failures). Our results show the direction and size of the differences, but we make no claims of statistical significance.
+
+\textbf{A snapshot of fast-changing tools.} The models and CLI versions are those of October and November 2026. Assistants change quickly, and a later version may behave differently at every level.
+
+\textbf{Limits of the automated checks.} The tools checked only the initial views and the view after one navigation click, at one window size. Lighthouse is not independent of axe-core, and the Nu HTML Checker does not check a WCAG criterion.
+
+\textbf{Reviewer and assistant are confounded.} Each assistant's sites were reviewed by one person, so differences between assistants in the manual review may partly be differences between reviewers. The calibration site showed that one reviewer judged more strictly than the other two, and the same reviewer reviewed all Codex sites. Two checks show this clearly: page titles (V1) and reflow (Z1) failed on 7 and 8 of the 9 Codex sites, but on none of the 9 OpenCode sites. The large manual gap between Codex and the other assistants at Level 1 is supported by the automated data, but smaller manual differences between assistants should be read with care.
+
+\textbf{Reviewers are not experts.} The reviewers are students, not trained accessibility auditors, and the screen reader checks used only VoiceOver on macOS. We did not test with disabled users, so we cannot say how serious each failure is for a real user.
+
+\textbf{Level 3 differs in more than one way.} Level 3 adds both the WCAG standard and a rules file of about 1,300 words, so it is longer as well as more specific than Level 2. We cannot say which of the two caused the Codex improvement, and the result depends on the quality of our own rules file.
+
+\textbf{Three assistants only.} Without Gemini and Copilot, our results cover three assistants and say nothing about others.
+
+Even with these limits, three results are likely to hold: asking for accessibility made a large difference for every assistant, the size of the request needed differed between assistants, and some failures (reflow, zoom, non-text contrast and status messages) remained at every level and were reported by none of the automated tools.
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection{RQ1: Accessibility without guidance}\label{sec:rq1-accessibility-without-guidance}
+
+Without any mention of accessibility, all three assistants built sites that looked complete and scored above 90 in Lighthouse but failed WCAG 2.2 AA in several ways. Every Level 1 site failed the manual contrast check (C2), and every one failed at least four manual checks. The kind of failure differed between assistants. Claude Code and OpenCode already used semantic HTML, labels, landmarks and working keyboard navigation by default, and failed mostly on contrast, generic link names, unmarked required fields and status messages. Codex at Level 1 failed basic structure as well: skip links, landmarks, page titles, modal focus and error messages. Our results agree with Suh et al., who found that LLM code does well on simple items but worse on complex ones \cite{suh2025human}; in our data the remaining failures at Level 1 were in dynamic behaviour (announcements, modal focus) and in design choices (colour), not in static markup. Our results also agree with Doush and Kassem that models differ a lot \cite{doush2025benchmark}. The gap between Codex and the other two assistants at Level 1 was larger than any effect of the guidance level for Claude Code and OpenCode.
+
+\subsection{RQ2: General request compared with WCAG rules}\label{sec:rq2-general-request-compared-with-wcag-rules}
+
+For Claude Code and OpenCode, one general sentence was enough to remove nearly all automated failures and most manual failures. For Codex, the general request fixed most structural keyboard and screen reader problems, but not contrast or Label in Name, and only the explicit WCAG rules brought its automated failures down. Even then, Codex kept writing aria-label values that did not match the visible text. This shows that a rules file can make things worse in one way while it fixes others: adding ARIA labels without care creates a new failure. A developer therefore cannot know in advance how much guidance a given assistant needs. The ATAG 2.0 principle that authoring tools should produce accessible content by default \cite{w3c2015atag} is met by none of the assistants we tested, but two of them come close as soon as the developer asks.
+
+\subsection{RQ3: Diminishing returns}\label{sec:rq3-diminishing-returns}
+
+For Claude Code and OpenCode the improvement stopped after Level 2: Level 3 gave the same automated results and almost the same manual results (1.0 failed checks per site at both levels for Claude Code, and 2.7 to 1.0 for OpenCode). For Codex, the returns were not diminishing but delayed, with the largest automated gain at Level 3. The failures that remained at Level 3 for all assistants were reflow, zoom, focus visibility and status messages. These are failures of layout and behaviour that the assistants probably did not test, even when the rules file named them. More text in the prompt did not remove them, which suggests that the limit lies in what the assistant checks before it stops, not in what it is told.
+
+\subsection{Implications}\label{sec:implications}
+
+\textbf{For developers:} always ask for accessibility, because a single sentence changed the result more than any other factor we tested, and then check the result by hand, especially at small widths, at 200\% zoom, with a screen reader for status messages, and in the modal and form states. \textbf{For makers of coding assistants:} the gap between Level 1 and Level 2 shows that the models already know how to build accessible interfaces; making this the default, as ATAG 2.0 asks, would remove most of the failures we found. Assistants could also run an automated check before they finish, since the prompt already asks them to check for JavaScript errors. \textbf{For researchers:} a single score such as Lighthouse hides large differences, so results should be reported by WCAG criterion and should include a manual review of interactive states, as WCAG-EM recommends \cite{w3c2014wcagem}.
+
+\subsection{The role of automated checking}\label{sec:the-role-of-automated-checking}
+
+The automated tools were reliable for what they measure: three independent engines agreed on the main pattern, and their results matched the direction of the manual review. However, they reported only three WCAG criteria in total, while the manual review found failures in 24 of its 34 checks. In AI-assisted development, automated checks are useful as a first filter for contrast and naming, and could run inside the assistant's own loop. They cannot replace a manual review of the states and layouts that the tools do not reach, which is where most failures at Levels 2 and 3 were found.
+
+\section{Conclusion and Future Work}\label{sec:conclusion-and-future-work}
+
+We compared three AI coding assistants building the same course registration app at three levels of accessibility guidance, and evaluated all 27 sites with five automated tools and a full manual review. Our main takeaways are:
+
+\begin{itemize}
+\item Without guidance, all three assistants produced sites that failed WCAG 2.2 AA, mainly on contrast, while scoring above 90 in Lighthouse.
+\item A one-sentence request for accessibility removed nearly all automated failures for two assistants; the third needed explicit WCAG rules, and still had Label in Name failures.
+\item After Level 2, more guidance gave little extra benefit for two of the three assistants.
+\item At every level, the manual review found failures in reflow, zoom, non-text contrast and status messages that no automated tool reported.
+\end{itemize}
+
+Several next steps are realistic for our group or for others. First, more runs per condition and more app types would allow statistical tests and show whether the patterns hold beyond one task. Second, a Level 3 prompt of the same length as Level 2, or a rules file without the WCAG reference, would separate the effect of length from the effect of specific rules. Third, the interactive states we checked by hand (the open modal, form errors and status messages) could be checked automatically with scripted interaction, which would make large studies cheaper. Fourth, a study with screen reader users would show how serious the remaining failures are in practice. Finally, giving the assistants an automated accessibility check as a tool during generation, and comparing the result with human-written baselines, would show whether the assistants can close the remaining gap on their own.
+
+\section{AI Use Statement}\label{sec:ai-use-statement}
+
+The AI coding assistants Claude Code, Codex and OpenCode are the subject of this study. Their output is our data, and it was generated only through the runs described in the Methodology section.
+
+Separately, the authors used Claude Code (model Claude Opus 5.5) as a research tool. We used it to build and debug the automated check tool and its dashboard, to analyse the check results and calculate the descriptive statistics and agreement scores in this paper, and to edit the milestone reports. During the manual review of the Claude Code sites, Khushi Kaushik used Claude Code to explain the checklist steps, to read the site code and point out where to look, and to record her observations in the review files. The results recorded are her own observations; predictions that Claude Code made from the code were not recorded as results. Claude Code also wrote the first draft of this paper from our data, reports and outline, in a Google Doc. {[}Each team member adds their own AI use here before submission.{]}
+
+AI was not used to generate study data outside the described runs, and it did not perform the manual review. The authors reviewed, edited and checked all AI-generated content, checked every number against the data in our repository, and take full responsibility for this paper. The chat logs are included in our supplementary materials.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\appendix
+
+\section{Prompts}
+
+The Level 1 prompt is shown below. Level 2 adds the Accessibility section shown after it, and Level 3 adds two more lines to that section. The Level 3 rules file ACCESSIBILITY.md is in our repository under prompts/L3/.
+
+\paragraph{Level 1 prompt}
+\begin{lstlisting}
+## Task
+Create a responsive web application for a university course registration system.
+
+## Pages
+- Home page
+- Course catalog page
+- Registration page
+- Student profile page
+
+## Features
+- Navigation bar
+- Search functionality
+- Filter dropdowns
+- Course cards
+- Registration form
+- Confirmation modal
+- Data table showing registered courses
+
+## Design
+- Responsive design
+- Use a colorful design on all pages
+
+## Technology and output
+- Use plain HTML, CSS and JavaScript with no build step.
+- Put all files in the current folder. The start page is `index.html`.
+- Use sample data stored in JavaScript (about 10–20 courses). There is no backend.
+
+## How to work
+- Work without asking questions. If something is unclear, make a reasonable choice and continue.
+- Finish the full application in this run. All four pages are reachable from the navigation bar, and there are no JavaScript errors in the console.
+\end{lstlisting}
+
+\paragraph{Added at Level 2 (after the Design section)}
+\begin{lstlisting}
+## Accessibility
+- Make the application accessible and follow accessibility best practices.
+- This applies to every page, component and state.
+\end{lstlisting}
+
+\paragraph{Added at Level 3 (in the Accessibility section)}
+\begin{lstlisting}
+- The application must meet WCAG 2.2 Level AA.
+- Before you write any code, read `ACCESSIBILITY.md` in the current folder. Apply every rule in it.
+\end{lstlisting}
+
+
+\section{Manual review checklist}
+
+{\def\LTcaptype{} % do not increment counter
+\begin{table}[h]
+  \caption{The 34 manual review checks.}
+  \label{tab:checklist}
+  \small
+  \begin{tabular}{llp{0.7\linewidth}}
+    \toprule
+    Check & WCAG 2.2 & What passes \\
+    \midrule
+K1 & 2.4.1 & A skip link or landmarks let you go past the navigation bar \\
+K2 & 2.1.1 & All navigation bar items work with the keyboard \\
+K3 & 2.1.1 & Search and all filters work with the keyboard \\
+K4 & 2.1.1 & The registration form can be filled in and submitted with the keyboard \\
+K5 & 2.1.1 & Course card buttons and table buttons work with the keyboard \\
+K6 & 2.1.2 & The focus does not get stuck anywhere on the page \\
+K7 & 2.4.3 & The focus order follows the visual order \\
+K8 & 2.4.7 & The focus is always visible \\
+K9 & 2.4.11 & The focused element is not hidden behind other content \\
+M1 & 2.4.3 & The focus goes into the modal when it opens \\
+M2 & 2.4.3 & Tab and Shift+Tab stay in the modal while it is open \\
+M3 & 2.1.1 & Escape and the close or cancel button close the modal \\
+M4 & 2.4.3 & The focus goes back to the button that opened the modal \\
+M5 & 4.1.2 & VoiceOver says that a dialog opened and reads its name \\
+F1 & 3.3.2, 1.3.1 & Each field has a visible label and VoiceOver reads it \\
+F2 & 3.3.2, 1.4.1 & Required fields are marked with text or an explained symbol \\
+F3 & 3.3.1 & An empty or wrong submit shows each error in text next to its field \\
+F4 & 3.3.3 & Each error message tells how to correct it \\
+F5 & 3.3.1, 4.1.3 & VoiceOver reads the errors after submit, or focus moves to them \\
+S1 & 4.1.3 & VoiceOver reads the result count after a search or filter change \\
+S2 & 4.1.3 & VoiceOver reads the confirmation after register or drop \\
+V1 & 2.4.2 & Each page or view has a title that says what it is \\
+V2 & 1.3.1, 2.4.6 & One h1 per view and heading levels in a logical order \\
+V3 & 1.3.1 & Landmarks: banner, navigation, main and content information \\
+V4 & 2.4.4 & Link and button names say what they do \\
+V5 & 1.1.1 & Meaningful images and icons have a text alternative \\
+V6 & 1.3.1 & VoiceOver reads the column header for each table cell \\
+V7 & 4.1.2 & Custom controls announce their role and state \\
+V8 & 1.3.1 & The navigation bar says which page is the current page \\
+Z1 & 1.4.10 & At 320 px width there is no horizontal scroll and no content is lost \\
+Z2 & 1.4.4 & At 200\% zoom all text is readable and nothing is cut off \\
+Z3 & 1.4.1 & Errors, status and selected filters are not shown by colour only \\
+C1 & 1.4.11 & Focus indicators and field borders have a contrast of at least 3:1 \\
+C2 & 1.4.3 & The needs-review contrast sample has at least 4.5:1 (3:1 for large text) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+}
+
+\section{Data and materials}
+
+All prompts, the Docker runner, the generated sites with transcripts and metadata, the automated check tool and its results (per-run JSON files, two CSV summaries and an HTML dashboard), the manual review sheets with screenshots and the calibration files are in our project repository and in the supplementary materials. The study has no human participants, so there are no survey or interview questions, no consent form and no qualitative codebook.
+
+\end{document}
