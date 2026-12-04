@@ -47,7 +47,7 @@ We asked three research questions:
 \item \textbf{RQ3:} Do the improvements show diminishing returns as the level of guidance increases?
 \end{itemize}
 
-To answer them, we gave Claude Code, Codex and OpenCode the same zero-shot prompt for a course registration app at three levels of guidance, three times each. We ran every generation in the same clean Docker container. We then checked all 27 sites with axe-core, Pa11y, Lighthouse, Siteimprove Alfa and the W3C Nu HTML Checker, and each author reviewed the nine sites of one assistant by hand with a shared 34-item checklist.
+To answer them, we gave Claude Code, Codex and OpenCode the same zero-shot prompt for a course registration app at three levels of guidance, three times each. We ran every generation in the same clean Docker container. We then checked all 27 sites with axe-core, Pa11y, Lighthouse, Siteimprove Alfa and the W3C Nu HTML Checker, and three of the authors each reviewed the nine sites of one assistant by hand with a shared 34-item checklist.
 
 We found that without guidance all three assistants made sites with many contrast failures and, for Codex, many keyboard and screen reader failures as well. A single general sentence asking for accessibility removed nearly all automated failures for Claude Code and OpenCode. Codex needed the full WCAG 2.2 rules before its automated failures went down. For two of the three assistants the gain from Level 2 to Level 3 was small, which suggests a plateau. However, the manual review still found failures at every level that the automated tools did not report, mainly in reflow at small widths, text resizing, focus visibility and status messages for screen reader users.
 
@@ -75,7 +75,7 @@ Prior work leaves four gaps that matter for developers today. First, it tested s
 
 We used a 3 $\times$ 3 design with two factors: the coding assistant (Claude Code, Codex and OpenCode) and the level of accessibility guidance in the prompt (Levels 1, 2 and 3). Each of the nine conditions was run three times, which gave 27 generated sites. The unit of analysis is one generated site. This design follows the plan in our proposal, where we compare fixed levels of guidance with identical briefs for every assistant, rather than trying to engineer the best possible prompt.
 
-The study had no human participants. No one was recruited, there was no compensation, and no consent form was needed. The three authors did the manual review themselves, each for the sites of one assistant. For this reason the appendix has no survey, interview guide, consent form or qualitative codebook.
+The study had no human participants. No one was recruited, there was no compensation, and no consent form was needed. Three of the authors did the manual review themselves, each for the sites of one assistant. For this reason the appendix has no survey, interview guide, consent form or qualitative codebook. The fourth author, Rahat Bhatia, generated and reviewed the Gemini sites, which we did not include (see Analysis and Study Barriers).
 
 \subsection{Assistants and models}\label{sec:assistants-and-models}
 
@@ -137,7 +137,7 @@ A script opened each site in headless Chromium 156 at 1280 $\times$ 800 pixels, 
 
 \subsection{Manual evaluation}\label{sec:manual-evaluation}
 
-The automated tools do not open the modal, submit the form or use the filters, and they cannot judge whether a screen reader announces a change. We therefore reviewed all 27 sites by hand with a checklist of 34 checks, each linked to a WCAG 2.2 AA success criterion (Appendix B). Our protocol follows the combination of automated and manual checking in WCAG-EM \cite{w3c2014wcagem}. Each author reviewed the nine sites of one assistant: Khushi Kaushik reviewed Claude Code, Braxton Conley reviewed Codex and Liza Babior reviewed OpenCode.
+The automated tools do not open the modal, submit the form or use the filters, and they cannot judge whether a screen reader announces a change. We therefore reviewed all 27 sites by hand with a checklist of 34 checks, each linked to a WCAG 2.2 AA success criterion (Appendix B). Our protocol follows the combination of automated and manual checking in WCAG-EM \cite{w3c2014wcagem}. Three authors each reviewed the nine sites of one assistant: Khushi Kaushik reviewed Claude Code, Braxton Conley reviewed Codex and Liza Babior reviewed OpenCode.
 
 Every review used Safari on macOS with keyboard navigation turned on, in a new private window for each site, and followed four steps in a fixed order:
 
@@ -287,7 +287,7 @@ On the calibration site, all three reviewers gave the same result on 28 of the 3
 
 \textbf{The first prompts had to be thrown away.} After Milestone 1, our feedback asked us to base the prompts on published prompting practice. We rewrote all three prompts, and every site made with the old prompts became invalid. This meant that all Claude Code runs and all Gemini runs had to be done again. Next time we would review prompting research and fix the prompts before generating any data.
 
-\textbf{Two assistants were replaced or removed.} GitHub Copilot and Codex used the same model in our setup, so a comparison between them would not have been meaningful; we replaced Copilot with OpenCode on DeepSeek. Gemini caused a bigger problem. Its first runs used the old prompts and were made in Google Antigravity, outside our Docker runner, which added its own system instructions. Course staff advised us to drop Gemini rather than report it separately. Later, a team member made a second set of Gemini runs (runs 05 to 07) and reviewed them, but these were again made in Antigravity and not with our runner, so we did not include them. We learned that every team member must use the shared runner from the first run, and that the rule must be agreed and checked early.
+\textbf{Two assistants were replaced or removed.} GitHub Copilot and Codex used the same model in our setup, so a comparison between them would not have been meaningful; we replaced Copilot with OpenCode on DeepSeek. Gemini caused a bigger problem. Its first runs used the old prompts and were made in Google Antigravity, outside our Docker runner, which added its own system instructions. Course staff advised us to drop Gemini rather than report it separately. Later, Rahat Bhatia made a second set of Gemini runs (runs 05 to 07) and reviewed them, but these were again made in Antigravity and not with our runner, so we did not include them. We learned that every team member must use the shared runner from the first run, and that the rule must be agreed and checked early.
 
 \textbf{Run setup failures.} The first Claude Code runs were made by hand outside the runner, with no metadata, and could not be used. Two runner attempts then failed with an authentication error (HTTP 401), because a subscription token was saved in the wrong variable, and one failed after seven minutes on a subscription limit (HTTP 429). We kept these runs in a separate folder, described them in the run log and redid them. A short test run before the real runs would have found these problems earlier.
 
