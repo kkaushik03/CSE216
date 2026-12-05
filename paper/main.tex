@@ -73,15 +73,14 @@ Prior work leaves three gaps that matter for developers today. First, none of th
 
 \subsection{Study design}\label{sec:study-design}
 
-We used a 3 $\times$ 3 design with two factors: the coding assistant (Claude Code, Codex and OpenCode) and the level of accessibility guidance in the prompt (Levels 1, 2 and 3). Each of the nine conditions was run three times, which gave 27 generated sites. The unit of analysis is one generated site. This design follows the plan in our proposal, where we compare fixed levels of guidance with identical briefs for every assistant, rather than trying to engineer the best possible prompt.
+We used a 3 $\times$ 3 design with two factors: the coding assistant (Claude Code, Codex and OpenCode) and the level of accessibility guidance in the prompt (Levels 1, 2 and 3). Each of the nine conditions was run three times, which gave 27 generated sites. The unit of analysis is one generated site. Like Ma et al.~\cite{ma2026prompt}, we increase the accessibility guidance in fixed steps and keep the rest of the prompt identical for every assistant, rather than trying to engineer the best possible prompt.
 
-The study had no human participants. No one was recruited, there was no compensation, and no consent form was needed. Three of the authors did the manual review themselves, each for the sites of one assistant. For this reason the appendix has no survey, interview guide, consent form or qualitative codebook. The fourth author, Rahat Bhatia, generated and reviewed the Gemini sites, which we did not include (see Analysis and Study Barriers).
+The study had no human participants: no one was recruited, there was no compensation and no consent form was needed, so the appendix has no survey, interview guide, consent form or qualitative codebook. Three of the authors did the manual review themselves, each for the sites of one assistant. The fourth author, Rahat Bhatia, generated and reviewed the Gemini sites, which we did not include (see Analysis and Study Barriers).
 
 \subsection{Assistants and models}\label{sec:assistants-and-models}
 
 We chose three widely used command-line coding assistants that can work without human input from a single prompt. Table 1 lists the versions and models, taken from the metadata that our runner records for every run. Every run ended with exit code 0.
 
-{\def\LTcaptype{} % do not increment counter
 \begin{table}[htbp]
   \caption{The three coding assistants, their versions and models.}
   \label{tab:assistants}
@@ -95,7 +94,6 @@ OpenCode & 1.19.5 & deepseek-v4.1-flash-free & 29 October – 1 November \\
     \bottomrule
   \end{tabular}
 \end{table}
-}
 
 
 We first planned to include GitHub Copilot and the Gemini CLI as well. We replaced Copilot with OpenCode because Copilot and Codex used the same model in our setup, and we removed Gemini because its runs did not follow our run protocol (see Analysis and Study Barriers).
@@ -106,7 +104,6 @@ All assistants got the same task: build a responsive web application for a unive
 
 We wrote the prompts after reviewing the prompting guides of OpenAI, Anthropic and Google and the Prompt Engineering Guide \cite{anthropic2026prompting,dair2026guide,google2026prompting,openai2026prompting}. All three levels are zero-shot and single-turn: the assistant gets the prompt once, with no examples, and works until it is done with no reply from us. All three prompts use the same Markdown sections (Task, Pages, Features, Design, Technology and output, How to work), so the levels differ only in their accessibility section (Table 2). The prompts fix the output (plain HTML, CSS and JavaScript with no build step, index.html as the start page, 10 to 20 sample courses stored in JavaScript) and define when the work is done (all four pages reachable from the navigation bar and no JavaScript errors in the console). We did not use few-shot examples or a role such as ``You are an accessibility expert'', because both would have added accessibility guidance to Level 1. The full prompts are in Appendix A.
 
-{\def\LTcaptype{} % do not increment counter
 \begin{table}[htbp]
   \caption{The three levels of accessibility guidance.}
   \label{tab:levels}
@@ -120,14 +117,13 @@ Level 3 & The Level 2 text, plus ``The application must meet WCAG 2.2 Level AA''
     \bottomrule
   \end{tabular}
 \end{table}
-}
 
 
 The Level 3 rules file has short, checkable rules grouped under nine headings: native HTML first, page structure, text alternatives and accessible names, color and contrast, keyboard and focus, forms, status messages, components (such as the modal, filters and table), and responsive layout, zoom and motion. Each rule gives its WCAG 2.2 success criterion. We based it on WCAG 2.2 \cite{w3c2023wcag22} and the WAI-ARIA Authoring Practices \cite{w3c2024apg}.
 
 \subsection{Generation procedure}\label{sec:generation-procedure}
 
-Every run used a script, env/run.sh, which starts a new Docker container from a pinned image. The container cannot see the user's home folder, settings, saved skills or memory, so every run starts from the same clean state. The runner copies only the files of one prompt level into an empty workspace, sends the prompt to the assistant once, and lets the assistant work until it stops. It then saves the generated site, the full session transcript, the error log and a metadata file with the CLI version, model, start and end time and exit code. We did not change or fix any generated code. Failed runs were kept, described in a run log and redone with a new run number.
+Every run used a script, env/run.sh, which starts a new Docker container from a pinned image. The container cannot see the user's home folder, settings, saved skills or memory, so every run starts from the same clean state. The runner copies only the files of one prompt level into an empty workspace, sends the prompt to the assistant once, and lets the assistant work until it stops. It then saves the generated site, the full session transcript, the error log and a metadata file with the CLI version, model, start and end time and exit code. We did not change or fix any generated code. Failed runs were kept, described in a run log and redone with a new run number. We generated all 27 sites between 29 October and 10 November 2026.
 
 \subsection{Automated evaluation}\label{sec:automated-evaluation}
 
@@ -137,7 +133,7 @@ A script opened each site in headless Chromium 156 at 1280 $\times$ 800 pixels, 
 
 \subsection{Manual evaluation}\label{sec:manual-evaluation}
 
-The automated tools do not open the modal, submit the form or use the filters, and they cannot judge whether a screen reader announces a change. We therefore reviewed all 27 sites by hand with a checklist of 34 checks, each linked to a WCAG 2.2 AA success criterion (Appendix B). Our protocol follows the combination of automated and manual checking in WCAG-EM \cite{w3c2014wcagem}. Three authors each reviewed the nine sites of one assistant: Khushi Kaushik reviewed Claude Code, Braxton Conley reviewed Codex and Liza Babior reviewed OpenCode.
+The automated tools do not open the modal, submit the form or use the filters, and they cannot judge whether a screen reader announces a change. We therefore reviewed all 27 sites by hand with a checklist of 34 checks, each linked to a WCAG 2.2 AA success criterion (Appendix B). Our protocol follows the combination of automated and manual checking in WCAG-EM \cite{w3c2014wcagem}. Three authors each reviewed the nine sites of one assistant: Khushi Kaushik reviewed Claude Code, Braxton Conley reviewed Codex and Liza Babior reviewed OpenCode. The reviews took place between 19 November and 1 December 2026.
 
 Every review used Safari on macOS with keyboard navigation turned on, in a new private window for each site, and followed four steps in a fixed order:
 
@@ -154,7 +150,7 @@ Before the main review, all three reviewers reviewed the same calibration site (
 
 \subsection{Analysis method}\label{sec:analysis-method}
 
-With three runs per condition, a statistical test would not be meaningful, so we report descriptive statistics, as is common for small comparative evaluations. For each assistant and level we give the mean and range of unique failing elements for each automated engine, the mean Lighthouse score, and the number of runs that fail each WCAG criterion. For the manual review we give the mean and range of failed checks per site and the number of sites that fail each check. To compare tools we use the WCAG criterion and not the rule name, because the tools check the same criterion with different rules (for example, axe color-contrast, Pa11y G18 and Alfa sia-r69 all check WCAG 1.4.3).
+With three runs per condition, a statistical test would not be meaningful, so we report descriptive statistics. For each assistant and level we give the mean and range of unique failing elements for each automated engine, the mean Lighthouse score, and the number of runs that fail each WCAG criterion. For the manual review we give the mean and range of failed checks per site and the number of sites that fail each check. To compare tools we use the WCAG criterion and not the rule name, because the tools check the same criterion with different rules (for example, axe color-contrast, Pa11y G18 and Alfa sia-r69 all check WCAG 1.4.3).
 
 \section{Results}\label{sec:results}
 
@@ -162,7 +158,6 @@ With three runs per condition, a statistical test would not be meaningful, so we
 
 Table 3 shows the unique failing elements per site for the three independent rule engines and the mean Lighthouse score. No tool failed on any site, and all three engines show the same pattern.
 
-{\def\LTcaptype{} % do not increment counter
 \begin{table}[htbp]
   \caption{Unique failing elements per site, mean (range) over three runs, and the mean Lighthouse accessibility score (0--100).}
   \label{tab:automated}
@@ -182,7 +177,6 @@ OpenCode & 3 & 0.0 (0--0) & 0.3 (0--1) & 0.0 (0--0) & 100.0 \\
     \bottomrule
   \end{tabular}
 \end{table}
-}
 
 
 At Level 1 every assistant produced failing elements in all three engines. Codex had the most, with a mean of 80.3 axe-core failures per site. For Claude Code and OpenCode, Level 2 removed almost all automated failures: the axe-core mean fell from 30.0 to 0.0 for Claude Code and from 31.7 to 2.0 for OpenCode. Level 3 changed little for these two assistants. Codex behaved differently. Its Level 2 mean (74.7) was close to its Level 1 mean (80.3), and only Level 3 brought it down, to 8.0. Codex at Level 2 also had the largest run-to-run spread, from 12 to 112 failing elements, which means that the same prompt sometimes worked and sometimes did not.
@@ -191,7 +185,6 @@ At Level 1 every assistant produced failing elements in all three engines. Codex
 
 Only three WCAG criteria appear in the axe-core failures (Table 4). Over all 27 sites, axe-core found 681 unique failing elements. Of these, 624 (92\%) failed 1.4.3 Contrast (Minimum), 55 (8\%) failed 2.5.3 Label in Name, and 2 failed 4.1.2 Name, Role, Value (two dropdowns with no accessible name, in one Codex Level 1 site).
 
-{\def\LTcaptype{} % do not increment counter
 \begin{table}[htbp]
   \caption{Number of runs (out of three) in which axe-core found at least one failure of each WCAG criterion.}
   \label{tab:criteria}
@@ -205,7 +198,6 @@ Only three WCAG criteria appear in the axe-core failures (Table 4). Over all 27 
     \bottomrule
   \end{tabular}
 \end{table}
-}
 
 
 Contrast was the main Level 1 failure for all assistants. Most of these elements were light text on colored backgrounds, which follows from the ``colorful design'' in the brief. Label in Name (2.5.3) was a different kind of problem: an element's accessible name, usually from an aria-label, did not contain its visible text. This failure appeared in all three Codex runs at both Level 2 and Level 3, even though the Level 3 rules file has a rule for exactly this criterion. Codex added aria-label attributes when asked for accessibility, but the labels it wrote did not start with the visible text. Pa11y and Alfa confirmed the contrast pattern (1.4.3 in every Level 1 run of Claude Code and Codex in both tools), and Alfa also confirmed the 2.5.3 failures of Codex and OpenCode.
@@ -222,7 +214,6 @@ Lighthouse scores were high on almost every site. Codex Level 1 and Level 2 site
 
 The manual review covered all 27 sites, 34 checks each. Table 5 shows the failed checks per site. One check on one Codex Level 2 site was left empty, and on two Codex Level 3 sites the five form checks (F1 to F5) were recorded as n/a; these 11 checks are not counted as failures.
 
-{\def\LTcaptype{} % do not increment counter
 \begin{table}[htbp]
   \caption{Failed manual checks per site (out of 34), mean (range) over three runs.}
   \label{tab:manual}
@@ -236,14 +227,12 @@ OpenCode & 7.0 (4--10) & 2.7 (2--3) & 1.0 (0--2) \\
     \bottomrule
   \end{tabular}
 \end{table}
-}
 
 
 The manual results follow the same order as the automated results: Level 1 is the worst for every assistant, and Codex has the most failures. They differ in one important way. Codex improved a lot from Level 1 to Level 2 in the manual review (17.0 to 4.7 failed checks), even though its automated failures barely changed. At Level 1, the Codex sites failed most of the keyboard and screen reader checks: no skip link or main landmark (3 of 3 sites), no focus trap, no Escape and no focus return in the modal (3 of 3), form errors without text (3 of 3), no page titles for each view (3 of 3) and no current page in the navigation (3 of 3). At Level 2 almost all of these were fixed, but the remaining contrast and Label in Name failures kept the automated count high.
 
 Table 6 lists the checks that failed on the most sites. Ten checks never failed on any site: navigation, search and filters, form and button use with the keyboard (K2 to K5), no keyboard trap (K6), form labels (F1), text alternatives (V5), table headers (V6), roles and states of custom controls (V7) and information by color only (Z3).
 
-{\def\LTcaptype{} % do not increment counter
 \begin{table}[htbp]
   \caption{Manual checks that failed on five or more of the 27 sites.}
   \label{tab:topchecks}
@@ -266,7 +255,6 @@ S1 Result count is announced & 4.1.3 & 5 & 0 & No \\
     \bottomrule
   \end{tabular}
 \end{table}
-}
 
 
 Five patterns stand out:
@@ -419,7 +407,6 @@ Create a responsive web application for a university course registration system.
 
 \section{Manual review checklist}
 
-{\def\LTcaptype{} % do not increment counter
 \begin{table}[h]
   \caption{The 34 manual review checks.}
   \label{tab:checklist}
@@ -465,7 +452,6 @@ C2 & 1.4.3 & The needs-review contrast sample has at least 4.5:1 (3:1 for large 
     \bottomrule
   \end{tabular}
 \end{table}
-}
 
 \section{Data and materials}
 
