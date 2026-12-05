@@ -156,7 +156,7 @@ With three runs per condition, a statistical test would not be meaningful, so we
 
 \subsection{Automated results by assistant and level}\label{sec:automated-results-by-assistant-and-level}
 
-Table 3 shows the unique failing elements per site for the three independent rule engines and the mean Lighthouse score. No tool failed on any site, and all three engines show the same pattern.
+Table 3 shows the unique failing elements per site for the three independent rule engines and the mean Lighthouse score. Every tool completed on every site, and all three engines show the same pattern.
 
 \begin{table}[htbp]
   \caption{Unique failing elements per site, mean (range) over three runs, and the mean Lighthouse accessibility score (0--100).}
@@ -204,7 +204,7 @@ Contrast was the main Level 1 failure for all assistants. Most of these elements
 
 \subsection{What the tools left undecided}\label{sec:what-the-tools-left-undecided}
 
-axe-core marked 2,550 unique elements over the 27 sites as ``needs review'', and 2,543 (99.7\%) of them were contrast items that the tool could not decide, mostly text on gradients or semi-transparent backgrounds. The number was highest for OpenCode (mean 302.3 per site at Level 1 and 410.7 at Level 2) and Claude Code at Level 1 (189.3), whose designs used many gradients. In the manual review we measured up to three of these items per site. On the 9 Level 1 sites, all of which had such items, we found at least one real contrast failure on every site (Table 5, check C2). For example, on Claude Code Level 1 run-01 the white text typed into the search field on the home page had a ratio of 1:1, and a stat card label had 2.0:1.
+axe-core marked 2,550 unique elements over the 27 sites as ``needs review'', and 2,543 (99.7\%) of them were contrast items that the tool could not decide, mostly text on gradients or semi-transparent backgrounds. The number was highest for OpenCode (mean 302.3 per site at Level 1 and 410.7 at Level 2) and Claude Code at Level 1 (189.3), whose designs used many gradients. In the manual review we measured up to three of these items per site. On the 9 Level 1 sites, all of which had such items, we found at least one real contrast failure on every site (Table 6, check C2). For example, on Claude Code Level 1 run-01 the white text typed into the search field on the home page had a ratio of 1:1, and a stat card label had 2.0:1.
 
 \subsection{Lighthouse scores and failures}\label{sec:lighthouse-scores-and-failures}
 
@@ -229,7 +229,7 @@ OpenCode & 7.0 (4--10) & 2.7 (2--3) & 1.0 (0--2) \\
 \end{table}
 
 
-The manual results follow the same order as the automated results: Level 1 is the worst for every assistant, and Codex has the most failures. They differ in one important way. Codex improved a lot from Level 1 to Level 2 in the manual review (17.0 to 4.7 failed checks), even though its automated failures barely changed. At Level 1, the Codex sites failed most of the keyboard and screen reader checks: no skip link or main landmark (3 of 3 sites), no focus trap, no Escape and no focus return in the modal (3 of 3), form errors without text (3 of 3), no page titles for each view (3 of 3) and no current page in the navigation (3 of 3). At Level 2 almost all of these were fixed, but the remaining contrast and Label in Name failures kept the automated count high.
+The manual results follow the same order as the automated results: Level 1 is the worst for every assistant, and Codex has the most failures. They differ in one important way. Codex improved a lot from Level 1 to Level 2 in the manual review (17.0 to 4.7 failed checks), even though its automated failures barely changed. At Level 1, the Codex sites failed most of the keyboard and screen reader checks: no skip link or main landmark (3 of 3 sites), no focus trap, no Escape and no focus return in the modal (3 of 3), form errors without text (3 of 3), no page titles for each view (3 of 3) and no current page in the navigation (3 of 3). At Level 2 almost all of these were fixed, except page titles, which still failed on all three Level 2 sites; the remaining contrast and Label in Name failures kept the automated count high.
 
 Table 6 lists the checks that failed on the most sites. Ten checks never failed on any site: navigation, search and filters, form and button use with the keyboard (K2 to K5), no keyboard trap (K6), form labels (F1), text alternatives (V5), table headers (V6), roles and states of custom controls (V7) and information by color only (Z3).
 
@@ -257,7 +257,7 @@ S1 Result count is announced & 4.1.3 & 5 & 0 & No \\
 \end{table}
 
 
-Five patterns stand out:
+The failures that the automated tools did not report fall into five groups:
 
 \begin{itemize}
 \item \textbf{Interactive states.} The modal, form and status checks (M1 to M5, F2 to F5, S1 and S2) failed 50 times in total, and no automated tool reported any of these failures. Most of these failures were at Level 1, but status messages were an exception: OpenCode sites did not announce the confirmation after register or drop on 8 of its 9 sites, at every level.
@@ -269,7 +269,7 @@ Five patterns stand out:
 
 \subsection{Reviewer agreement on the calibration site}\label{sec:reviewer-agreement-on-the-calibration-site}
 
-On the calibration site, all three reviewers gave the same result on 28 of the 34 checks (82\%). Fleiss' kappa for the three reviewers was 0.60 (moderate agreement). The pairwise agreement was 97\% between Khushi and Liza ($\kappa$ = 0.87), 85\% between Braxton and Liza ($\kappa$ = 0.54) and 82\% between Khushi and Braxton ($\kappa$ = 0.47). The six disagreements were on K1 (skip link or landmarks), F1 (labels), F2 (required fields), F5 (error announcement), V7 (expanded state of a menu) and Z1 (reflow). In five of the six, one reviewer (Braxton) recorded a failure where the other two recorded a pass, so the main difference was in how strictly each check was judged. Braxton recorded 9 failures on this site, Khushi 5 and Liza 4.
+On the calibration site, the three reviewers, Khushi Kaushik (KK), Braxton Conley (BC) and Liza Babior (LB), gave the same result on 28 of the 34 checks (82\%). Fleiss' kappa for the three reviewers was 0.60 (moderate agreement). The pairwise agreement was 97\% between KK and LB ($\kappa$ = 0.87), 85\% between BC and LB ($\kappa$ = 0.54) and 82\% between KK and BC ($\kappa$ = 0.47). The six disagreements were on K1 (skip link or landmarks), F1 (labels), F2 (required fields), F5 (error announcement), V7 (expanded state of a menu) and Z1 (reflow). In five of the six, one reviewer (BC) recorded a failure where the other two recorded a pass, so the main difference was in how strictly each check was judged. BC recorded 9 failures on this site, KK 5 and LB 4.
 
 \section{Analysis and Study Barriers}\label{sec:analysis-and-study-barriers}
 
