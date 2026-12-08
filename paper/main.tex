@@ -71,7 +71,7 @@ These studies leave three gaps. First, none used the agentic coding assistants t
 
 We used a 3 $\times$ 3 design with two factors: the coding assistant (Claude Code, Codex and OpenCode) and the level of accessibility guidance in the prompt (Levels 1, 2 and 3). Each of the nine conditions was run three times, which gave 27 generated sites. The unit of analysis is one generated site. Like Ma et al.~\cite{ma2026prompt}, we increase the accessibility guidance in fixed steps and keep the rest of the prompt identical for every assistant, rather than trying to engineer the best possible prompt.
 
-The study had no human participants: no one was recruited, there was no compensation and no consent form was needed, so the appendix has no survey, interview guide, consent form or qualitative codebook. Three of the authors did the manual review themselves, each for the sites of one assistant. Additional sites generated with Gemini and their evaluation are described in Appendix~\ref{app:gemini}.
+The study had no human participants: no one was recruited, there was no compensation and no consent form was needed, so the appendix has no survey, interview guide, consent form or qualitative codebook. Three of the authors did the manual review for the 27-site comparison, each for the sites of one assistant. The evaluation of nine additional Gemini sites is reported separately in Appendix~\ref{app:gemini}.
 
 \subsection{Assistants and models}\label{sec:assistants-and-models}
 
@@ -92,7 +92,7 @@ OpenCode & 1.19.5 & deepseek-v4.1-flash-free & 29 October – 1 November \\
 \end{table}
 
 
-We also planned to include the Gemini CLI. The Gemini sites were generated in Antigravity, outside the shared runner, and were excluded from the 27-site comparison (Section~\ref{sec:analysis-and-study-barriers}).
+Gemini 3.8 Flash was also evaluated on the same task. Because those sites were generated in Google Antigravity and the other assistants used the shared Docker runner, the Gemini results are reported separately in Appendix~\ref{app:gemini}.
 
 \subsection{Task and prompts}\label{sec:task-and-prompts}
 
@@ -119,7 +119,7 @@ The Level 3 rules file has short, checkable rules grouped under nine headings: n
 
 \subsection{Generation procedure}\label{sec:generation-procedure}
 
-Every run used a script, env/run.sh, which starts a new Docker container from a pinned image. The container cannot see the user's home folder, settings, saved skills or memory, so every run starts from the same clean state. The runner copies only the files of one prompt level into an empty workspace, sends the prompt to the assistant once, and lets the assistant work until it stops. It then saves the generated site, the full session transcript, the error log and a metadata file with the CLI version, model, start and end time and exit code. We did not change or fix any generated code. Failed runs were kept, described in a run log and redone with a new run number. We generated all 27 sites between 29 October and 10 November 2026.
+Every run in the 27-site comparison used a script, env/run.sh, which starts a new Docker container from a pinned image. The container cannot see the user's home folder, settings, saved skills or memory, so every run starts from the same clean state. The runner copies only the files of one prompt level into an empty workspace, sends the prompt to the assistant once, and lets the assistant work until it stops. It then saves the generated site, the full session transcript, the error log and a metadata file with the CLI version, model, start and end time and exit code. We did not change or fix any generated code. Failed runs were kept, described in a run log and redone with a new run number. We generated all 27 sites between 29 October and 10 November 2026.
 
 \subsection{Automated evaluation}\label{sec:automated-evaluation}
 
@@ -131,7 +131,7 @@ A script opened each site in headless Chromium 156 at 1280 $\times$ 800 pixels, 
 
 The automated tools do not open the modal, submit the form or use the filters, and they cannot judge whether a screen reader announces a change. We therefore reviewed all 27 sites by hand with a checklist of 34 checks, each linked to a WCAG 2.2 AA success criterion (Appendix B). Our protocol follows the combination of automated and manual checking in WCAG-EM \cite{w3c2014wcagem}. Each assistant's nine sites were reviewed by one author: Claude Code by Khushi Kaushik (KK), Codex by Braxton Conley (BC) and OpenCode by Liza Babior (LB), between 19 November and 1 December 2026.
 
-Every review used Safari on macOS with keyboard navigation turned on, in a new private window for each site, and followed four steps in a fixed order:
+For the 27-site comparison, every review used Safari on macOS with keyboard navigation turned on, in a new private window for each site, and followed four steps in a fixed order:
 
 \begin{itemize}
 \item \textbf{Keyboard only:} the skip link, the navigation, search and filters, the registration form (empty and filled), course and table buttons, focus order, visible focus, focus hidden by sticky content, and the confirmation modal (focus moves in, focus stays in, Escape and close button work, focus returns).
@@ -267,13 +267,13 @@ The failures that the automated tools did not report fall into five groups:
 
 On the calibration site, the three reviewers gave the same result on 28 of the 34 checks (82\%). Fleiss' kappa for the three reviewers was 0.60 (moderate agreement). The pairwise agreement was 97\% between KK and LB ($\kappa$ = 0.87), 85\% between BC and LB ($\kappa$ = 0.54) and 82\% between KK and BC ($\kappa$ = 0.47). The six disagreements were on K1 (skip link or landmarks), F1 (labels), F2 (required fields), F5 (error announcement), V7 (expanded state of a menu) and Z1 (reflow). In five of the six, one reviewer (BC) recorded a failure where the other two recorded a pass, so the main difference was in how strictly each check was judged. BC recorded 9 failures on this site, KK 5 and LB 4.
 
-Appendix~\ref{app:gemini} reports the exploratory Gemini automated audits and scorecards.
+The Gemini automated audits and manual review results are reported separately in Appendix~\ref{app:gemini} because the generation environments differed.
 
 \section{Analysis and Study Barriers}\label{sec:analysis-and-study-barriers}
 
 \textbf{The first prompts had to be thrown away.} After Milestone 1, our feedback asked us to base the prompts on published prompting practice. We rewrote all three prompts, and every site made with the old prompts became invalid. This meant that all Claude Code runs and all Gemini runs had to be done again. Next time we would review prompting research and fix the prompts before generating any data.
 
-\textbf{Additional evaluation with Gemini.} The initial Gemini pilots used earlier prompts, and course staff advised dropping them from the comparison at the milestone. Nine additional sites were generated with the final prompt files (runs 05--07). Google Antigravity was used for generation because the shared runner had no Gemini API key configured. Appendix~\ref{app:gemini} reports the automated audits and Windows accessibility review of those sites.
+\textbf{Additional evaluation with Gemini.} After the initial pilots, nine sites were generated with the final prompt files (runs 05--07). Google Antigravity was used for generation because the shared runner had no Gemini API key configured. The automated audits and Windows accessibility review are reported separately in Appendix~\ref{app:gemini} because the generation environments differed.
 
 \textbf{Run setup failures.} The first Claude Code runs were made by hand outside the runner, with no metadata, and could not be used. Two runner attempts then failed with an authentication error (HTTP 401), because a subscription token was saved in the wrong variable, and one failed after seven minutes on a subscription limit (HTTP 429). We kept these runs in a separate folder, described them in the run log and redid them. A short test run before the real runs would have found these problems earlier.
 
@@ -295,11 +295,11 @@ Overall, we learned that in a study of AI-generated output, most of the work and
 
 \textbf{Reviewer and assistant are confounded.} Each assistant's sites were reviewed by one person, so differences between assistants in the manual review may partly be differences between reviewers. The calibration site showed that one reviewer judged more strictly than the other two, and the same reviewer reviewed all Codex sites. Because the calibration meeting did not take place, each reviewer also decided borderline cases, such as how much sideways scrolling at 320 pixels counts as a failure, alone. Two checks show this clearly: page titles (V1) and reflow (Z1) failed on 7 and 8 of the 9 Codex sites, but on none of the 9 OpenCode sites. The large manual gap between Codex and the other assistants at Level 1 is supported by the automated data, but smaller manual differences between assistants should be read with care.
 
-\textbf{Reviewers are not experts.} The reviewers are students, not trained accessibility auditors, and the screen reader checks used only VoiceOver on macOS. We did not test with disabled users, so we cannot say how serious each failure is for a real user.
+\textbf{Reviewer experience and screen reader coverage.} The reviewers are students. The 27-site comparison used VoiceOver on macOS for its screen reader checks. The study did not include testing with disabled users, so the severity of each failure for users remains unknown.
 
 \textbf{Level 3 differs in more than one way.} Level 3 adds both the WCAG standard and a rules file of about 1,300 words, so it is longer as well as more specific than Level 2. We cannot say which of the two caused the Codex improvement, and the result depends on the quality of our own rules file.
 
-\textbf{Three assistants in the controlled comparison.} The Gemini generations used a different environment, and their scorecards document a different evaluation procedure. The exploratory Gemini figures therefore cannot establish how Gemini would perform under the study protocol.
+\textbf{Gemini was evaluated in a different setup.} Appendix~\ref{app:gemini} reports Gemini separately because the sites were generated in Antigravity. Its manual review also used a different browser and screen reader, which limits direct comparisons with the Safari and VoiceOver reviews.
 
 Even with these limits, three results are likely to hold: asking for accessibility made a large difference for every assistant, the size of the request needed differed between assistants, and some failures (reflow, zoom, non-text contrast and status messages) remained at every level and were reported by none of the automated tools.
 
@@ -340,7 +340,7 @@ Several next steps are realistic for our group or for others. First, more runs p
 
 \section{AI Use Statement}\label{sec:ai-use-statement}
 
-Claude Code, Codex and OpenCode generated the data for the controlled comparison using the procedure described in Methodology. Gemini generated the sites described in Appendix~\ref{app:gemini} in Google Antigravity.
+Claude Code, Codex and OpenCode generated the sites for the controlled comparison using the procedure described in Methodology. Gemini was used in Google Antigravity to generate the sites reported separately in Appendix~\ref{app:gemini}.
 
 Separately, the authors used Claude Code (model Claude Opus 5.5) as a research tool. We used it to build and debug the automated check tool and its dashboard, to analyze the check results and calculate the descriptive statistics and agreement scores in this paper, and to edit the milestone reports. During the manual review of the Claude Code sites, Khushi Kaushik used Claude Code to explain the checklist steps, to read the site code and point out where to look, and to record her observations in the review files. The results recorded are her own observations; predictions that Claude Code made from the code were not recorded as results. Claude Code also wrote the first draft of this paper from our data, reports and outline, in a Google Doc.
 
@@ -486,7 +486,7 @@ The manual review followed the shared 34-item checklist (Appendix B) for keyboar
   \end{tabular}
 \end{table}
 
-The engines differed at Level 2 (Table~\ref{tab:gemini-automated}). The mean axe-core failure count rose from 49.0 to 66.0, while the Pa11y and Alfa means fell. All three engines had their lowest mean at Level 3. Lighthouse means rose from 92.0 at Level 1 to 97.0 at Level 3. Level 3 run-06 scored 100 in Lighthouse and had six unique axe-core failing elements. Nu reports HTML validity errors, which peaked at Level 2 in this cohort.
+The engines differed at Level 2 (Table~\ref{tab:gemini-automated}). The mean axe-core failure count rose from 49.0 to 66.0, while the Pa11y and Alfa means fell. When the home-page-only run was omitted in a sensitivity check, the two remaining Level 1 sites averaged 64.0 unique axe-core failures, close to the Level 2 mean of 66.0. All three engines had their lowest mean at Level 3. Lighthouse means rose from 92.0 at Level 1 to 97.0 at Level 3. Level 3 run-06 scored 100 in Lighthouse and had six unique axe-core failing elements. Nu reports HTML validity errors, which peaked at Level 2 in this cohort.
 
 \subsection{Failures by WCAG criterion}
 
