@@ -273,7 +273,7 @@ Appendix~\ref{app:gemini} reports the exploratory Gemini automated audits and sc
 
 \textbf{The first prompts had to be thrown away.} After Milestone 1, our feedback asked us to base the prompts on published prompting practice. We rewrote all three prompts, and every site made with the old prompts became invalid. This meant that all Claude Code runs and all Gemini runs had to be done again. Next time we would review prompting research and fix the prompts before generating any data.
 
-\textbf{Gemini used a different generation environment.} The initial Gemini sites used earlier prompts in Google Antigravity. At the milestone, course staff advised dropping Gemini instead of reporting those pilot results separately. Rahat Bhatia then generated nine more sites (runs 05--07) with the final prompts, again in Antigravity. We excluded both sets from the controlled comparison because they were generated outside the shared Docker runner. This experience showed why the team should agree on the runner before data collection and verify its use on the first runs.
+\textbf{Adding evidence from Gemini.} The initial Gemini pilots used earlier prompts, and course staff advised dropping them from the comparison at the milestone. Rahat Bhatia then generated nine additional sites with the final prompt files (runs 05--07). With no Gemini API key configured in the shared runner, he used Google Antigravity for generation. Appendix~\ref{app:gemini} reports the automated audits and Rahat's Windows accessibility review of those sites.
 
 \textbf{Run setup failures.} The first Claude Code runs were made by hand outside the runner, with no metadata, and could not be used. Two runner attempts then failed with an authentication error (HTTP 401), because a subscription token was saved in the wrong variable, and one failed after seven minutes on a subscription limit (HTTP 429). We kept these runs in a separate folder, described them in the run log and redid them. A short test run before the real runs would have found these problems earlier.
 
@@ -464,11 +464,11 @@ All prompts, the Docker runner, the generated sites with transcripts and metadat
 
 \subsection{Generation and evaluation}
 
-Rahat Bhatia generated three sites per guidance level in Google Antigravity on 21 November 2026 (runs 05--07). The run metadata identifies the model as Gemini 3.8 Flash. All nine runs used the course registration task and the three levels of accessibility guidance described in Section~\ref{sec:task-and-prompts}. The saved prompt files match the final study files, including the Level 3 rules file. The Antigravity transcripts carry the prompt text in a system-message wrapper, and the sites were generated outside the shared Docker runner.
+Rahat Bhatia extended the evaluation to nine sites generated with Gemini 3.8 Flash, three at each guidance level (runs 05--07). He generated them in Google Antigravity on 21 November 2026 because the shared Docker generation runner had no Gemini API key configured. The saved prompts match the text used for Claude Code, Codex and OpenCode byte for byte at each level. The Level 3 accessibility rules file also matches exactly. Antigravity delivered the prompt text inside its system-message wrapper.
 
-We audited the nine saved sites with the same checker script, Chromium version and five tool versions described in Section~\ref{sec:automated-evaluation}. All five tools completed on all 34 discovered views. The checker reached only the home page for Level 1 run-06 because its navigation buttons were outside a navigation landmark. Coverage ranged from four to five views per site for the other eight sites.
+We used the study's Docker-based audit procedure for the nine sites, with the same script, settings, Chromium version and versions of all five checkers (Section~\ref{sec:automated-evaluation}). All five tools completed on 34 views. The checker reached only the home page for Level 1 run-06 because its navigation buttons were outside a navigation landmark. Coverage ranged from four to five views per site for the other eight sites.
 
-Rahat used the 34-item checklist in Appendix B and recorded his own observations from keyboard, screen reader, visual and contrast checks. He used NVDA with Chromium for the screen reader checks. Each site has seven screenshots, including follow-up Chromium captures of page layout and visible controls.
+Rahat used the shared 34-item checklist (Appendix B) to review keyboard interaction, screen reader behavior, layout and contrast. His review adds observations from NVDA and Chromium on Windows, the platform available to him. The main study used VoiceOver and Safari on macOS. Each Gemini site has seven screenshots, including follow-up Chromium captures of page layout and visible controls.
 
 \subsection{Automated results by guidance level}
 
@@ -550,7 +550,7 @@ The manual contrast sample identified a Level 3 run-05 registration link measure
 
 \subsection{Interpretation and pilot runs}
 
-The automated results use the same five tools as the 27-site study, with the view coverage reported above. Differences in the generation environment, review tools and scoring limit comparison with the shared-runner sites and the Safari and VoiceOver evaluations in Table~\ref{tab:manual}.
+The Gemini sites extend the study materials with another generation environment and a Windows screen reader review. The shared prompts and Docker audit give readers a common basis for inspecting automated failure patterns across the saved sites. Differences in the generation environment, review tools and scoring limit comparisons with the 27-site results.
 
 The repository also contains five-tool audits for 12 earlier Gemini pilot sites (runs 01--04, four per level), generated with earlier prompt revisions. Those pilots averaged 36.8, 50.0 and 10.5 unique axe-core failing elements at Levels 1, 2 and 3, respectively. These audits apply to the pilot sites only.
 
