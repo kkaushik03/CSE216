@@ -459,11 +459,18 @@ C2 & 1.4.3 & The needs-review contrast sample has at least 4.5:1 (3:1 for large 
 
 All prompts, the Docker runner, the generated sites with transcripts and metadata, the automated check tool and its results (per-run JSON files, two CSV summaries and an HTML dashboard), the manual review sheets with screenshots and the calibration files are in our project repository and in the supplementary materials. The study has no human participants, so there are no survey or interview questions, no consent form and no qualitative codebook.
 
+\clearpage
 \section{Exploratory Gemini results}\label{app:gemini}
 
-Rahat Bhatia generated three Gemini sites per guidance level in Google Antigravity (runs 05--07). The saved prompt files match the final study files, including the Level 3 rules file. The Antigravity transcripts carry the prompt text in a system-message wrapper, and the sites were generated outside the shared Docker runner.
+\subsection{Generation and evaluation}
 
-We audited the nine saved sites with the same automated checker script, browser version and five tool versions used for the study. All five tools completed on all 34 discovered views. The checker audited only the home page for Level 1 run-06 because its navigation buttons were outside a navigation landmark. Coverage ranged from four to five views on the other sites.
+Rahat Bhatia generated three sites per guidance level in Google Antigravity on 21 November 2026 (runs 05--07). The run metadata identifies the model as Gemini 3.8 Flash. All nine runs used the course registration task and the three levels of accessibility guidance described in Section~\ref{sec:task-and-prompts}. The saved prompt files match the final study files, including the Level 3 rules file. The Antigravity transcripts carry the prompt text in a system-message wrapper, and the sites were generated outside the shared Docker runner.
+
+We audited the nine saved sites with the same checker script, Chromium version and five tool versions described in Section~\ref{sec:automated-evaluation}. All five tools completed on all 34 discovered views. The checker reached only the home page for Level 1 run-06 because its navigation buttons were outside a navigation landmark. Coverage ranged from four to five views per site for the other eight sites.
+
+Rahat used the 34-item checklist in Appendix B and recorded his own observations from keyboard, screen reader, visual and contrast checks. He used NVDA with Chromium for the screen reader checks. Each site has seven screenshots, including follow-up Chromium captures of page layout and visible controls.
+
+\subsection{Automated results by guidance level}
 
 \begin{table}[htbp]
   \caption{Automated audit results for the Gemini Antigravity sites. Counts are unique failing elements per site, shown as means and ranges over three runs. Lighthouse is the mean accessibility score (0--100).}
@@ -479,9 +486,31 @@ We audited the nine saved sites with the same automated checker script, browser 
   \end{tabular}
 \end{table}
 
-The engines differed at Level 2 (Table~\ref{tab:gemini-automated}). The mean axe-core failure count rose from 49.0 to 66.0, while the Pa11y and Alfa means fell. All three engines had their lowest mean at Level 3. axe-core flagged Contrast (Minimum), WCAG 1.4.3, on all three Level 1 sites and two sites at each later level. It flagged Label in Name, WCAG 2.5.3, on all six Level 2 and Level 3 sites. Nu reports HTML validity errors.
+The engines differed at Level 2 (Table~\ref{tab:gemini-automated}). The mean axe-core failure count rose from 49.0 to 66.0, while the Pa11y and Alfa means fell. All three engines had their lowest mean at Level 3. Lighthouse means rose from 92.0 at Level 1 to 97.0 at Level 3. Level 3 run-06 scored 100 in Lighthouse and had six unique axe-core failing elements. Nu reports HTML validity errors, which peaked at Level 2 in this cohort.
 
-Table~\ref{tab:gemini-scorecards} summarizes Rahat Bhatia's 34-item reviews using NVDA and Chromium. Each site has seven screenshots, including follow-up Chromium captures of page layout and visible controls. The recorded failure counts fall as guidance increases, and the scorecards flag horizontal overflow at 320~px (Z1) on all nine sites. Differences in the generation environment and review tools limit comparison with the Safari and VoiceOver evaluations in Table~\ref{tab:manual}.
+\subsection{Failures by WCAG criterion}
+
+Contrast (Minimum) accounted for 246 of the 371 unique failing elements recorded by axe-core across the nine sites. It was the only criterion flagged at Level 1. Label in Name was flagged on all six sites at Levels 2 and 3. Table~\ref{tab:gemini-criteria} counts the sites affected by each criterion. axe-core also flagged 700 unique elements as needing review across the nine sites, including 641 contrast items.
+
+\begin{table}[htbp]
+  \caption{Gemini sites with at least one axe-core failure by WCAG criterion (out of three per level).}
+  \label{tab:gemini-criteria}
+  \begin{tabular}{lrrr}
+    \toprule
+    WCAG criterion & Level 1 & Level 2 & Level 3 \\
+    \midrule
+    1.1.1 Non-text Content & 0 & 1 & 0 \\
+    1.3.1 Info and Relationships & 0 & 0 & 1 \\
+    1.4.3 Contrast (Minimum) & 3 & 2 & 2 \\
+    2.5.3 Label in Name & 0 & 3 & 3 \\
+    4.1.2 Name, Role, Value & 0 & 2 & 1 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Manual review results}
+
+The mean number of recorded failures fell from 22.7 at Level 1 to 8.3 at Level 2 and 3.7 at Level 3 (Table~\ref{tab:gemini-scorecards}). Required-field markings (F2) failed on all six sites at Levels 1 and 2. All three Level 3 sites used visible \emph{(required)} labels and passed this check. Reflow at 320~px (Z1) failed on all nine sites. On Level 3 run-05, for example, the Student Information fieldset extended past the edge of the Registration page.
 
 \begin{table}[htbp]
   \caption{Failed checklist items recorded by Rahat Bhatia for the Gemini Antigravity sites using NVDA and Chromium, out of 34 per site.}
@@ -496,6 +525,32 @@ Table~\ref{tab:gemini-scorecards} summarizes Rahat Bhatia's 34-item reviews usin
     \bottomrule
   \end{tabular}
 \end{table}
+
+\begin{table}[htbp]
+  \caption{Manual checks with recorded failures on five or more Gemini sites.}
+  \label{tab:gemini-topchecks}
+  \begin{tabular}{lrrrr}
+    \toprule
+    Check & Level 1 & Level 2 & Level 3 & Total \\
+    \midrule
+    Z1 Reflow at 320 px & 3 & 3 & 3 & 9 \\
+    C1 Focus indicator and field border contrast & 3 & 3 & 1 & 7 \\
+    C2 Contrast of needs-review items & 3 & 2 & 2 & 7 \\
+    F2 Required field markings & 3 & 3 & 0 & 6 \\
+    K9 Focus obscured & 3 & 3 & 0 & 6 \\
+    V2 Heading structure & 3 & 2 & 1 & 6 \\
+    F3 Error text next to the field & 3 & 2 & 0 & 5 \\
+    K8 Focus visible & 3 & 2 & 0 & 5 \\
+    M5 Dialog announcement and semantics & 2 & 0 & 3 & 5 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The manual contrast sample identified a Level 3 run-05 registration link measured at 1.05:1 against its pale gradient. The scorecards also record five M5 failures. In each Level 3 case, Rahat heard NVDA announce the dialog and its title and marked the check as failed because the native dialog lacked an explicit \texttt{aria-modal="true"} attribute. That scoring detail matters when interpreting the dialog counts in Table~\ref{tab:gemini-topchecks}.
+
+\subsection{Interpretation and pilot runs}
+
+The automated results use the same five tools as the 27-site study, with the view coverage reported above. Differences in the generation environment, review tools and scoring limit comparison with the shared-runner sites and the Safari and VoiceOver evaluations in Table~\ref{tab:manual}.
 
 The repository also contains five-tool audits for 12 earlier Gemini pilot sites (runs 01--04, four per level), generated with earlier prompt revisions. Those pilots averaged 36.8, 50.0 and 10.5 unique axe-core failing elements at Levels 1, 2 and 3, respectively. These audits apply to the pilot sites only.
 
