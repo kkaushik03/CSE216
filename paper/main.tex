@@ -346,9 +346,11 @@ Separately, the authors used Claude Code (model Claude Opus 5.5) as a research t
 
 Braxton Conley carried out the manual review of all nine Codex sites. For this review, Claude Code was used only to write a helper script that saves screenshots under the name of the check and fills in the evidence column of the review sheet. It did not open, test or judge any site, and all recorded results are Braxton Conley's own observations.
 
-Liza Babior carried out the manual review of all nine OpenCode sites. She used Claude Code to set up the Docker environment and its run scripts, to review the cited sources, to edit this paper, and to record her notes during the review. All recorded results are her own observations. {[}Each team member adds their own AI use here before submission.{]}
+Liza Babior carried out the manual review of all nine OpenCode sites. She used Claude Code to set up the Docker environment and its run scripts, to review the cited sources, to edit this paper, and to record her notes during the review. All recorded results are her own observations.
 
-The authors performed the manual reviews reported for the 27 study sites. Rahat Bhatia personally tested all 34 checklist items on each of the nine Gemini Antigravity sites using NVDA and Chromium. The scorecards in Appendix~\ref{app:gemini} report his judgments. Codex ran the existing automated checker on the Antigravity sites, summarized the results, captured follow-up screenshots in Chromium, and edited the appendix. The chat logs are included in our supplementary materials.
+Rahat Bhatia carried out the manual review of all nine Gemini sites. He used Google Antigravity as the harness to generate the sites and Codex to assist with background research and review the Gemini write-up. He recorded his observations in the review files. All recorded manual review results are his own observations.
+
+The authors performed the manual reviews reported for the 27 study sites. The chat logs are included in the supplementary materials.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
@@ -459,6 +461,8 @@ C2 & 1.4.3 & The needs-review contrast sample has at least 4.5:1 (3:1 for large 
 
 All prompts, the Docker runner, the generated sites with transcripts and metadata, the automated check tool and its results (per-run JSON files, two CSV summaries and an HTML dashboard), the manual review sheets with screenshots and the calibration files are in our project repository and in the supplementary materials. The study has no human participants, so there are no survey or interview questions, no consent form and no qualitative codebook.
 
+For the Gemini appendix, Codex helped run the Docker audits, summarize the results, capture follow-up Chromium screenshots, and edit the text.
+
 \clearpage
 \section{Exploratory Gemini results}\label{app:gemini}
 
@@ -466,9 +470,9 @@ All prompts, the Docker runner, the generated sites with transcripts and metadat
 
 Gemini 3.8 Flash was used to generate nine additional sites, three at each guidance level (runs 05--07). Generation took place in Google Antigravity because the shared Docker runner had no Gemini API key configured. The saved prompts match the text used for Claude Code, Codex and OpenCode byte for byte at each level, and the Level 3 accessibility rules file also matches exactly. Antigravity delivered the prompt text inside its system-message wrapper.
 
-The nine sites underwent the study's Docker-based audit procedure with the same script, settings, Chromium version and versions of all five checkers (Section~\ref{sec:automated-evaluation}). All five tools completed on 34 views. The checker reached only the home page for Level 1 run-06 because its navigation buttons were outside a navigation landmark. Coverage ranged from four to five views per site for the other eight sites.
+The automated checks for the nine Gemini sites were run in the common Docker evaluation environment using the same script, settings, Chromium version and versions of all five tools as the other sites (Section~\ref{sec:automated-evaluation}). All five tools completed on 34 views. The checker reached only the home page for Level 1 run-06 because its navigation buttons were outside a navigation landmark. Coverage ranged from four to five views per site for the other eight sites.
 
-The manual review followed the shared 34-item checklist (Appendix B) for keyboard interaction, screen reader behavior, layout and contrast. Because macOS was unavailable for the Gemini review, NVDA and Chromium on Windows were used for screen reader testing. These observations extend the study materials with a Windows accessibility review alongside the VoiceOver and Safari reviews in the main study. Each Gemini site has seven screenshots, including follow-up Chromium captures of page layout and visible controls.
+Rahat Bhatia completed the shared 34-item checklist (Appendix B) for all nine Gemini sites, covering keyboard interaction, screen reader behavior, layout and contrast. Because macOS was unavailable for this review, screen reader testing used NVDA and Chromium on Windows, alongside the main study's VoiceOver and Safari reviews. Each Gemini site has seven screenshots, including follow-up Chromium captures of page layout and visible controls.
 
 \subsection{Automated results by guidance level}
 
