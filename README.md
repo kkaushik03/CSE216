@@ -13,7 +13,7 @@ We give the same website prompt to three AI coding assistants at three levels of
 | Codex | gpt-6-luna | Braxton |
 | OpenCode | deepseek-v4.1-flash-free | Liza |
 | Claude Code | claude-opus-5-5 | Khushi |
-| Gemini Antigravity | Gemini 3.8 Flash | Rahat  |
+| Gemini CLI | Gemini 3.8 Flash | Rahat (not in the study) |
 
 ## Repo structure
 

@@ -4,7 +4,7 @@ The automated checks (see [checks.md](checks.md)) find only part of the problems
 
 Each teammate reviews the runs of their own assistant, with the same checklist and the same steps. Each check is linked to a WCAG 2.2 success criterion.
 
-The 27-site comparison uses the Safari and VoiceOver reviews described here. Rahat's NVDA and Chromium review of the nine Gemini Antigravity sites is reported in the exploratory appendix.
+Gemini is not in the study (it did not follow the run protocol), so there is no Gemini review.
 
 | Reviewer | Assistant | Sites |
 |---|---|---|
