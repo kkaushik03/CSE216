@@ -348,7 +348,7 @@ Braxton Conley carried out the manual review of all nine Codex sites. For this r
 
 Liza Babior carried out the manual review of all nine OpenCode sites. She used Claude Code to set up the Docker environment and its run scripts, to review the cited sources, to edit this paper, and to record her notes during the review. All recorded results are her own observations. {[}Each team member adds their own AI use here before submission.{]}
 
-The authors performed the manual reviews reported for the 27 study sites. Rahat Bhatia personally tested all 34 checklist items on each of the nine Gemini Antigravity sites using NVDA and Chromium. The scorecards in Appendix~\ref{app:gemini} report his judgments. Codex ran the existing automated checker on the Antigravity sites, summarized the results, captured four follow-up screenshots in Chromium, and edited the appendix. The chat logs are included in our supplementary materials.
+The authors performed the manual reviews reported for the 27 study sites. Rahat Bhatia personally tested all 34 checklist items on each of the nine Gemini Antigravity sites using NVDA and Chromium. The scorecards in Appendix~\ref{app:gemini} report his judgments. Codex ran the existing automated checker on the Antigravity sites, summarized the results, captured follow-up screenshots in Chromium, and edited the appendix. The chat logs are included in our supplementary materials.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
@@ -481,7 +481,7 @@ We audited the nine saved sites with the same automated checker script, browser 
 
 The engines differed at Level 2 (Table~\ref{tab:gemini-automated}). The mean axe-core failure count rose from 49.0 to 66.0, while the Pa11y and Alfa means fell. All three engines had their lowest mean at Level 3. axe-core flagged Contrast (Minimum), WCAG 1.4.3, on all three Level 1 sites and two sites at each later level. It flagged Label in Name, WCAG 2.5.3, on all six Level 2 and Level 3 sites. Nu reports HTML validity errors.
 
-Table~\ref{tab:gemini-scorecards} summarizes Rahat Bhatia's 34-item reviews using NVDA and Chromium. The evidence includes the original screenshots and four follow-up Chromium captures showing selected visual findings. The recorded failure counts fall as guidance increases, and the scorecards flag horizontal overflow at 320~px (Z1) on all nine sites. Differences in the generation environment and review tools limit comparison with the Safari and VoiceOver evaluations in Table~\ref{tab:manual}.
+Table~\ref{tab:gemini-scorecards} summarizes Rahat Bhatia's 34-item reviews using NVDA and Chromium. Each site has seven screenshots, including follow-up Chromium captures of page layout and visible controls. The recorded failure counts fall as guidance increases, and the scorecards flag horizontal overflow at 320~px (Z1) on all nine sites. Differences in the generation environment and review tools limit comparison with the Safari and VoiceOver evaluations in Table~\ref{tab:manual}.
 
 \begin{table}[htbp]
   \caption{Failed checklist items recorded by Rahat Bhatia for the Gemini Antigravity sites using NVDA and Chromium, out of 34 per site.}
