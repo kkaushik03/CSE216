@@ -16,3 +16,4 @@ Write one line for each failed or unusual run.
 | claude | 3 | 02 | 2026-10-22 | Failed (exit 1) after 7 min: subscription session limit (429). Partial site generated. Moved to results/claude/claude-failed-runs/L3-run-02; valid run reuses run number 02. |
 | gemini | 1-3 | 01-04 | 2026-11-05 | Pilot runs used earlier prompt revisions and meta-wrapper text. Superseded by runs 05–07 using verbatim latest repository prompts in isolated sessions. |
 | gemini | 1-3 | 05-07 | 2026-11-23 | Successful clean runs generated with verbatim latest prompts (Gemini 3.8 Flash, exit 0). |
+| gemini | 1-3 | 05-07 | 2026-12-07 | Five-tool audits completed on the existing Antigravity sites using `checks/check.mjs`, the locked tool dependencies, and Chromium 156.0.8078.79 retained from the cached checker image. All tools completed on 34 views. L1 run-06 had home-page coverage only because its navigation buttons were outside a navigation landmark. |

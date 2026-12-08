@@ -267,7 +267,7 @@ The failures that the automated tools did not report fall into five groups:
 
 On the calibration site, the three reviewers gave the same result on 28 of the 34 checks (82\%). Fleiss' kappa for the three reviewers was 0.60 (moderate agreement). The pairwise agreement was 97\% between KK and LB ($\kappa$ = 0.87), 85\% between BC and LB ($\kappa$ = 0.54) and 82\% between KK and BC ($\kappa$ = 0.47). The six disagreements were on K1 (skip link or landmarks), F1 (labels), F2 (required fields), F5 (error announcement), V7 (expanded state of a menu) and Z1 (reflow). In five of the six, one reviewer (BC) recorded a failure where the other two recorded a pass, so the main difference was in how strictly each check was judged. BC recorded 9 failures on this site, KK 5 and LB 4.
 
-Appendix~\ref{app:gemini} reports the exploratory Gemini scorecards and the earlier pilot audits.
+Appendix~\ref{app:gemini} reports the exploratory Gemini automated audits and scorecards.
 
 \section{Analysis and Study Barriers}\label{sec:analysis-and-study-barriers}
 
@@ -348,7 +348,7 @@ Braxton Conley carried out the manual review of all nine Codex sites. For this r
 
 Liza Babior carried out the manual review of all nine OpenCode sites. She used Claude Code to set up the Docker environment and its run scripts, to review the cited sources, to edit this paper, and to record her notes during the review. All recorded results are her own observations. {[}Each team member adds their own AI use here before submission.{]}
 
-The authors performed the manual reviews reported for the 27 study sites. The Gemini scorecards name Codex as the reviewer. Their counts in Appendix~\ref{app:gemini} describe the recorded Codex judgments. Codex also helped summarize those scorecards and edit the appendix. The chat logs are included in our supplementary materials.
+The authors performed the manual reviews reported for the 27 study sites. The Gemini scorecards name Codex as the reviewer. Their counts in Appendix~\ref{app:gemini} describe the recorded Codex judgments. Codex also ran the existing automated checks on the nine Antigravity sites, summarized the audit output and the scorecards, and edited the appendix. The chat logs are included in our supplementary materials.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
@@ -461,7 +461,25 @@ All prompts, the Docker runner, the generated sites with transcripts and metadat
 
 \section{Exploratory Gemini results}\label{app:gemini}
 
-Rahat Bhatia generated three Gemini sites per guidance level in Google Antigravity (runs 05--07). The saved prompt files match the final study files, including the Level 3 rules file. The Antigravity transcripts carry the prompt text in a system-message wrapper, and the sites were generated outside the shared Docker runner. The repository has no five-tool audit results for these nine sites.
+Rahat Bhatia generated three Gemini sites per guidance level in Google Antigravity (runs 05--07). The saved prompt files match the final study files, including the Level 3 rules file. The Antigravity transcripts carry the prompt text in a system-message wrapper, and the sites were generated outside the shared Docker runner.
+
+We audited the nine saved sites with the same automated checker script, browser version and five tool versions used for the study. All five tools completed on all 34 discovered views. The checker audited only the home page for Level 1 run-06 because its navigation buttons were outside a navigation landmark. Coverage ranged from four to five views on the other sites.
+
+\begin{table}[htbp]
+  \caption{Automated audit results for the Gemini Antigravity sites. Counts are unique failing elements per site, shown as means and ranges over three runs. Lighthouse is the mean accessibility score (0--100).}
+  \label{tab:gemini-automated}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Level & axe-core & Pa11y & Alfa & Lighthouse & Nu \\
+    \midrule
+    Level 1 & 49.0 (19--74) & 50.7 (23--71) & 59.7 (20--81) & 92.0 & 4.3 (3--6) \\
+    Level 2 & 66.0 (37--81) & 28.0 (0--74) & 45.3 (18--81) & 95.3 & 31.7 (21--52) \\
+    Level 3 & 8.7 (5--15) & 5.7 (2--8) & 8.7 (6--12) & 97.0 & 7.0 (6--8) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The engines differed at Level 2 (Table~\ref{tab:gemini-automated}). The mean axe-core failure count rose from 49.0 to 66.0, while the Pa11y and Alfa means fell. All three engines had their lowest mean at Level 3. axe-core flagged Contrast (Minimum), WCAG 1.4.3, on all three Level 1 sites and two sites at each later level. It flagged Label in Name, WCAG 2.5.3, on all six Level 2 and Level 3 sites. Nu reports HTML validity errors.
 
 Table~\ref{tab:gemini-scorecards} summarizes the 34-item scorecards for these sites. The scorecards list Codex as the reviewer and refer to NVDA and Chromium. They include one or two screenshots per site. The recorded failure counts fall as guidance increases, and the scorecards flag horizontal overflow at 320~px (Z1) on all nine sites. The generation environment, reviewer and review tools differ from the study protocol, so the figures describe this set of scorecards and cannot establish a ranking against the assistants in Table~\ref{tab:manual}.
 

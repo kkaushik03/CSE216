@@ -1,0 +1,828 @@
+{
+  "checked": "2026-12-08T00:58:00.209Z",
+  "tools": {
+    "chromium": "Chrome/156.0.8078.79",
+    "axe-core": "4.14.0",
+    "pa11y": "10.0.0",
+    "lighthouse": "13.6.0",
+    "alfa": "0.84.3",
+    "nu": "26.11.4"
+  },
+  "views": [
+    {
+      "name": "home",
+      "url": "/index.html#home",
+      "axe": {
+        "issues": [
+          {
+            "rule": "color-contrast",
+            "impact": "serious",
+            "wcag": [
+              "1.4.3"
+            ],
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axe-puppeteer",
+            "count": 19,
+            "nodes": [
+              {
+                "selector": ".pill-status",
+                "html": "<span class=\"pill-status\">Eligible • 3.88 GPA</span>",
+                "summary": "Fix any of the following: Element has insufficient color contrast of 2.53 (foreground color: #10b981, background color: #ffffff, font size: 8.4pt (11.2px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "contrast": {
+                  "fg": "#10b981",
+                  "bg": "#ffffff",
+                  "ratio": 2.53,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": "div[onclick=\"jumpToCatalogFilter('cs')\"] > div:nth-child(1) > p",
+                "html": "<p style=\"font-size: 0.82rem; margin-top: 0.25rem;\">Agile development, CI/CD, and system architecture.</p>",
+                "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 9.8pt (13.12px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "contrast": {
+                  "fg": "#64748b",
+                  "bg": "#f1f5f9",
+                  "ratio": 4.34,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": "div[onclick=\"jumpToCatalogFilter('cs')\"] > .featured-meta > span:nth-child(1)",
+                "html": "<span>4 Units</span>",
+                "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 9.6pt (12.8px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "contrast": {
+                  "fg": "#64748b",
+                  "bg": "#f1f5f9",
+                  "ratio": 4.34,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": "div[onclick=\"jumpToCatalogFilter('cs')\"] > .featured-meta > span:nth-child(2)",
+                "html": "<span>• Prof. Gillespie</span>",
+                "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 9.6pt (12.8px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "contrast": {
+                  "fg": "#64748b",
+                  "bg": "#f1f5f9",
+                  "ratio": 4.34,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": "div[onclick=\"jumpToCatalogFilter('cs')\"] > .featured-meta > span:nth-child(3)",
+                "html": "<span style=\"color: #10b981; font-weight: 700;\">8 Open</span>",
+                "summary": "Fix any of the following: Element has insufficient color contrast of 2.31 (foreground color: #10b981, background color: #f1f5f9, font size: 9.6pt (12.8px), font weight: bold). Expected contrast ratio of 4.5:1",
+                "contrast": {
+                  "fg": "#10b981",
+                  "bg": "#f1f5f9",
+                  "ratio": 2.31,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": "div[onclick=\"jumpToCatalogFilter('ds')\"] > div:nth-child(1) > p",
+                "html": "<p style=\"font-size: 0.82rem; margin-top: 0.25rem;\">End-to-end data analytics and distributed ML pipelines.</p>",
+                "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 9.8pt (13.12px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "contrast": {
+                  "fg": "#64748b",
+                  "bg": "#f1f5f9",
+                  "ratio": 4.34,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": "div[onclick=\"jumpToCatalogFilter('ds')\"] > .featured-meta > span:nth-child(1)",
+                "html": "<span>4 Units</span>",
+                "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 9.6pt (12.8px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "contrast": {
+                  "fg": "#64748b",
+                  "bg": "#f1f5f9",
+                  "ratio": 4.34,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": "div[onclick=\"jumpToCatalogFilter('ds')\"] > .featured-meta > span:nth-child(2)",
+                "html": "<span>• Prof. Eldridge</span>",
+                "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 9.6pt (12.8px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "contrast": {
+                  "fg": "#64748b",
+                  "bg": "#f1f5f9",
+                  "ratio": 4.34,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": "div[onclick=\"jumpToCatalogFilter('ds')\"] > .featured-meta > span:nth-child(3)",
+                "html": "<span style=\"color: #10b981; font-weight: 700;\">10 Open</span>",
+                "summary": "Fix any of the following: Element has insufficient color contrast of 2.31 (foreground color: #10b981, background color: #f1f5f9, font size: 9.6pt (12.8px), font weight: bold). Expected contrast ratio of 4.5:1",
+                "contrast": {
+                  "fg": "#10b981",
+                  "bg": "#f1f5f9",
+                  "ratio": 2.31,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": "div[onclick=\"jumpToCatalogFilter('cogs')\"] > div:nth-child(1) > p",
+                "html": "<p style=\"font-size: 0.82rem; margin-top: 0.25rem;\">Interactive prototyping, UX research, and heuristics.</p>",
+                "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 9.8pt (13.12px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "contrast": {
+                  "fg": "#64748b",
+                  "bg": "#f1f5f9",
+                  "ratio": 4.34,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": "div[onclick=\"jumpToCatalogFilter('cogs')\"] > .featured-meta > span:nth-child(1)",
+                "html": "<span>4 Units</span>",
+                "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 9.6pt (12.8px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "contrast": {
+                  "fg": "#64748b",
+                  "bg": "#f1f5f9",
+                  "ratio": 4.34,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": "div[onclick=\"jumpToCatalogFilter('cogs')\"] > .featured-meta > span:nth-child(2)",
+                "html": "<span>• Prof. Klemmer</span>",
+                "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 9.6pt (12.8px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "contrast": {
+                  "fg": "#64748b",
+                  "bg": "#f1f5f9",
+                  "ratio": 4.34,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": "div[onclick=\"jumpToCatalogFilter('cogs')\"] > .featured-meta > span:nth-child(3)",
+                "html": "<span style=\"color: #10b981; font-weight: 700;\">5 Open</span>",
+                "summary": "Fix any of the following: Element has insufficient color contrast of 2.31 (foreground color: #10b981, background color: #f1f5f9, font size: 9.6pt (12.8px), font weight: bold). Expected contrast ratio of 4.5:1",
+                "contrast": {
+                  "fg": "#10b981",
+                  "bg": "#f1f5f9",
+                  "ratio": 2.31,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": "div[onclick=\"jumpToCatalogFilter('math')\"] > div:nth-child(1) > p",
+                "html": "<p style=\"font-size: 0.82rem; margin-top: 0.25rem;\">Probability distributions and stochastic foundations.</p>",
+                "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 9.8pt (13.12px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "contrast": {
+                  "fg": "#64748b",
+                  "bg": "#f1f5f9",
+                  "ratio": 4.34,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": "div[onclick=\"jumpToCatalogFilter('math')\"] > .featured-meta > span:nth-child(1)",
+                "html": "<span>4 Units</span>",
+                "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 9.6pt (12.8px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "contrast": {
+                  "fg": "#64748b",
+                  "bg": "#f1f5f9",
+                  "ratio": 4.34,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": "div[onclick=\"jumpToCatalogFilter('math')\"] > .featured-meta > span:nth-child(2)",
+                "html": "<span>• Prof. Williams</span>",
+                "summary": "Fix any of the following: Element has insufficient color contrast of 4.34 (foreground color: #64748b, background color: #f1f5f9, font size: 9.6pt (12.8px), font weight: normal). Expected contrast ratio of 4.5:1",
+                "contrast": {
+                  "fg": "#64748b",
+                  "bg": "#f1f5f9",
+                  "ratio": 4.34,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": "div[onclick=\"jumpToCatalogFilter('math')\"] > .featured-meta > span:nth-child(3)",
+                "html": "<span style=\"color: #10b981; font-weight: 700;\">12 Open</span>",
+                "summary": "Fix any of the following: Element has insufficient color contrast of 2.31 (foreground color: #10b981, background color: #f1f5f9, font size: 9.6pt (12.8px), font weight: bold). Expected contrast ratio of 4.5:1",
+                "contrast": {
+                  "fg": "#10b981",
+                  "bg": "#f1f5f9",
+                  "ratio": 2.31,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": ".timeline-item:nth-child(2) > .timeline-date-box > .timeline-month",
+                "html": "<div class=\"timeline-month\" style=\"color: #059669;\">OCT</div>",
+                "summary": "Fix any of the following: Element has insufficient color contrast of 3.57 (foreground color: #059669, background color: #ecfdf5, font size: 8.4pt (11.2px), font weight: bold). Expected contrast ratio of 4.5:1",
+                "contrast": {
+                  "fg": "#059669",
+                  "bg": "#ecfdf5",
+                  "ratio": 3.57,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": ".timeline-item:nth-child(3) > .timeline-date-box > .timeline-month",
+                "html": "<div class=\"timeline-month\" style=\"color: #dc2626;\">NOV</div>",
+                "summary": "Fix any of the following: Element has insufficient color contrast of 4.41 (foreground color: #dc2626, background color: #fef2f2, font size: 8.4pt (11.2px), font weight: bold). Expected contrast ratio of 4.5:1",
+                "contrast": {
+                  "fg": "#dc2626",
+                  "bg": "#fef2f2",
+                  "ratio": 4.41,
+                  "expected": "4.5:1"
+                }
+              }
+            ]
+          }
+        ],
+        "needs_review": [
+          {
+            "rule": "color-contrast",
+            "impact": "serious",
+            "wcag": [
+              "1.4.3"
+            ],
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axe-puppeteer",
+            "count": 21,
+            "nodes": [
+              {
+                "selector": ".brand-name",
+                "html": "<div class=\"brand-name\">Triton<span>Register</span></div>",
+                "summary": "Fix any of the following: Element's background color could not be determined due to a background gradient",
+                "contrast": {
+                  "ratio": 0,
+                  "expected": "3:1"
+                }
+              },
+              {
+                "selector": ".brand-name > span",
+                "html": "<span>Register</span>",
+                "summary": "Fix any of the following: Element's background color could not be determined due to a background gradient",
+                "contrast": {
+                  "ratio": 0,
+                  "expected": "3:1"
+                }
+              },
+              {
+                "selector": ".brand-sub",
+                "html": "<div class=\"brand-sub\">Fall Quarter 2026</div>",
+                "summary": "Fix any of the following: Element's background color could not be determined due to a background gradient",
+                "contrast": {
+                  "ratio": 0,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": "button[data-page=\"catalog\"] > span",
+                "html": "<span>Course Catalog</span>",
+                "summary": "Fix any of the following: Element's background color could not be determined due to a background gradient",
+                "contrast": {
+                  "ratio": 0,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": "button[data-page=\"registration\"] > span:nth-child(2)",
+                "html": "<span>Registration</span>",
+                "summary": "Fix any of the following: Element's background color could not be determined due to a background gradient",
+                "contrast": {
+                  "ratio": 0,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": "#nav-reg-count",
+                "html": "<span class=\"badge-counter\" id=\"nav-reg-count\" title=\"Registered Courses\">3</span>",
+                "summary": "Fix any of the following: Element content is too short to determine if it is actual text content",
+                "contrast": {
+                  "ratio": 0,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": "button[data-page=\"profile\"] > span",
+                "html": "<span>Student Profile</span>",
+                "summary": "Fix any of the following: Element's background color could not be determined due to a background gradient",
+                "contrast": {
+                  "ratio": 0,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": ".pill-avatar",
+                "html": "<div class=\"pill-avatar\">MP</div>",
+                "summary": "Fix any of the following: Element's background color could not be determined due to a background gradient",
+                "contrast": {
+                  "ratio": 0,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": ".hero-tag",
+                "html": "<div class=\"hero-tag\"> <span></span> Enrollment Window Active • Fall Quarter 2026 </div>",
+                "summary": "Fix any of the following: Element's background color could not be determined due to a pseudo element"
+              },
+              {
+                "selector": ".hero-title",
+                "html": "<h1 class=\"hero-title\">Empower Your Future with <span>Smart Course Planning</span></h1>",
+                "summary": "Fix any of the following: Element's background color could not be determined due to a pseudo element"
+              },
+              {
+                "selector": ".hero-title > span",
+                "html": "<span>Smart Course Planning</span>",
+                "summary": "Fix any of the following: Element's background color could not be determined due to a pseudo element"
+              },
+              {
+                "selector": ".hero-desc",
+                "html": "<p class=\"hero-desc\"> Discover interdisciplinary degree pathways, check prerequisite eligibility in real time, build balanced weekly schedules, and confirm your courses with zero friction. </p>",
+                "summary": "Fix any of the following: Element's background color could not be determined due to a pseudo element"
+              },
+              {
+                "selector": ".btn-lg.btn-primary[onclick=\"navigateTo('catalog')\"]",
+                "html": "<button type=\"button\" class=\"btn btn-primary btn-lg\" onclick=\"navigateTo('catalog')\">",
+                "summary": "Fix any of the following: Element's background color could not be determined due to a pseudo element"
+              },
+              {
+                "selector": ".btn-lg[onclick=\"navigateTo('registration')\"][type=\"button\"]",
+                "html": "<button type=\"button\" class=\"btn btn-secondary btn-lg\" onclick=\"navigateTo('registration')\"> <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 5v14M5 12h14\"></path></svg> Register for Classes </button>",
+                "summary": "Fix any of the following: Element's background color could not be determined due to a pseudo element"
+              },
+              {
+                "selector": ".btn-lg[onclick=\"navigateTo('profile')\"][type=\"button\"]",
+                "html": "<button type=\"button\" class=\"btn btn-secondary btn-lg\" onclick=\"navigateTo('profile')\" style=\"background: rgba(255, 255, 255, 0.15); color: white; border-color: rgba(255, 255, 255, 0.3);\">",
+                "summary": "Fix any of the following: Element's background color could not be determined due to a pseudo element"
+              },
+              {
+                "selector": ".steps-heading > h2",
+                "html": "<h2 style=\"margin-top: 0.5rem; font-size: 1.8rem;\">How Registration Works in 4 Easy Steps</h2>",
+                "summary": "Fix any of the following: Element's background color could not be determined due to a background gradient",
+                "contrast": {
+                  "ratio": 0,
+                  "expected": "3:1"
+                }
+              },
+              {
+                "selector": ".steps-heading > p",
+                "html": "<p>Everything you need to secure your quarter classes smoothly.</p>",
+                "summary": "Fix any of the following: Element's background color could not be determined due to a background gradient",
+                "contrast": {
+                  "ratio": 0,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": ".step-box:nth-child(1) > .step-num",
+                "html": "<div class=\"step-num\">1</div>",
+                "summary": "Fix any of the following: Element content is too short to determine if it is actual text content",
+                "contrast": {
+                  "ratio": 0,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": ".step-box:nth-child(2) > .step-num",
+                "html": "<div class=\"step-num\">2</div>",
+                "summary": "Fix any of the following: Element content is too short to determine if it is actual text content",
+                "contrast": {
+                  "ratio": 0,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": ".step-box:nth-child(3) > .step-num",
+                "html": "<div class=\"step-num\">3</div>",
+                "summary": "Fix any of the following: Element content is too short to determine if it is actual text content",
+                "contrast": {
+                  "ratio": 0,
+                  "expected": "4.5:1"
+                }
+              },
+              {
+                "selector": ".step-box:nth-child(4) > .step-num",
+                "html": "<div class=\"step-num\">4</div>",
+                "summary": "Fix any of the following: Element content is too short to determine if it is actual text content",
+                "contrast": {
+                  "ratio": 0,
+                  "expected": "4.5:1"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "pa11y": {
+        "issues": [
+          {
+            "rule": "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Fail",
+            "impact": "error",
+            "wcag": [
+              "1.4.3"
+            ],
+            "message": "This element has insufficient contrast at this conformance level. Expected a contrast ratio of at least 4.5:1, but text in this element has a contrast ratio of 2.54:1. Recommendation:  change text colour to #00875b.",
+            "count": 19,
+            "nodes": [
+              {
+                "selector": "html > body > header > div > div > div > div:nth-child(2) > span:nth-child(2)",
+                "html": "<span class=\"pill-status\">Eligible • 3.88 GPA</span>",
+                "message": "This element has insufficient contrast at this conformance level. Expected a contrast ratio of at least 4.5:1, but text in this element has a contrast ratio of 2.54:1. Recommendation:  change text colour to #00875b."
+              },
+              {
+                "selector": "#page-home > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > p",
+                "html": "<p style=\"font-size: 0.82rem; margin-top: 0.25rem;\">Agile development, CI/CD, and s...</p>",
+                "message": "This element has insufficient contrast at this conformance level. Expected a contrast ratio of at least 4.5:1, but text in this element has a contrast ratio of 4.34:1. Recommendation:  change background to #f6fafe."
+              },
+              {
+                "selector": "#page-home > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > span:nth-child(1)",
+                "html": "<span>4 Units</span>",
+                "message": "This element has insufficient contrast at this conformance level. Expected a contrast ratio of at least 4.5:1, but text in this element has a contrast ratio of 4.34:1. Recommendation:  change background to #f6fafe."
+              },
+              {
+                "selector": "#page-home > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > span:nth-child(2)",
+                "html": "<span>• Prof. Gillespie</span>",
+                "message": "This element has insufficient contrast at this conformance level. Expected a contrast ratio of at least 4.5:1, but text in this element has a contrast ratio of 4.34:1. Recommendation:  change background to #f6fafe."
+              },
+              {
+                "selector": "#page-home > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > span:nth-child(3)",
+                "html": "<span style=\"color: #10b981; font-weight: 700;\">8 Open</span>",
+                "message": "This element has insufficient contrast at this conformance level. Expected a contrast ratio of at least 4.5:1, but text in this element has a contrast ratio of 2.32:1. Recommendation:  change text colour to #000b08."
+              },
+              {
+                "selector": "#page-home > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > p",
+                "html": "<p style=\"font-size: 0.82rem; margin-top: 0.25rem;\">End-to-end data analytics and d...</p>",
+                "message": "This element has insufficient contrast at this conformance level. Expected a contrast ratio of at least 4.5:1, but text in this element has a contrast ratio of 4.34:1. Recommendation:  change background to #f6fafe."
+              },
+              {
+                "selector": "#page-home > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) > span:nth-child(1)",
+                "html": "<span>4 Units</span>",
+                "message": "This element has insufficient contrast at this conformance level. Expected a contrast ratio of at least 4.5:1, but text in this element has a contrast ratio of 4.34:1. Recommendation:  change background to #f6fafe."
+              },
+              {
+                "selector": "#page-home > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) > span:nth-child(2)",
+                "html": "<span>• Prof. Eldridge</span>",
+                "message": "This element has insufficient contrast at this conformance level. Expected a contrast ratio of at least 4.5:1, but text in this element has a contrast ratio of 4.34:1. Recommendation:  change background to #f6fafe."
+              },
+              {
+                "selector": "#page-home > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) > span:nth-child(3)",
+                "html": "<span style=\"color: #10b981; font-weight: 700;\">10 Open</span>",
+                "message": "This element has insufficient contrast at this conformance level. Expected a contrast ratio of at least 4.5:1, but text in this element has a contrast ratio of 2.32:1. Recommendation:  change text colour to #000b08."
+              },
+              {
+                "selector": "#page-home > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > div:nth-child(3) > div:nth-child(1) > p",
+                "html": "<p style=\"font-size: 0.82rem; margin-top: 0.25rem;\">Interactive prototyping, UX res...</p>",
+                "message": "This element has insufficient contrast at this conformance level. Expected a contrast ratio of at least 4.5:1, but text in this element has a contrast ratio of 4.34:1. Recommendation:  change background to #f6fafe."
+              },
+              {
+                "selector": "#page-home > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > span:nth-child(1)",
+                "html": "<span>4 Units</span>",
+                "message": "This element has insufficient contrast at this conformance level. Expected a contrast ratio of at least 4.5:1, but text in this element has a contrast ratio of 4.34:1. Recommendation:  change background to #f6fafe."
+              },
+              {
+                "selector": "#page-home > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > span:nth-child(2)",
+                "html": "<span>• Prof. Klemmer</span>",
+                "message": "This element has insufficient contrast at this conformance level. Expected a contrast ratio of at least 4.5:1, but text in this element has a contrast ratio of 4.34:1. Recommendation:  change background to #f6fafe."
+              },
+              {
+                "selector": "#page-home > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) > span:nth-child(3)",
+                "html": "<span style=\"color: #10b981; font-weight: 700;\">5 Open</span>",
+                "message": "This element has insufficient contrast at this conformance level. Expected a contrast ratio of at least 4.5:1, but text in this element has a contrast ratio of 2.32:1. Recommendation:  change text colour to #000b08."
+              },
+              {
+                "selector": "#page-home > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > div:nth-child(4) > div:nth-child(1) > p",
+                "html": "<p style=\"font-size: 0.82rem; margin-top: 0.25rem;\">Probability distributions and s...</p>",
+                "message": "This element has insufficient contrast at this conformance level. Expected a contrast ratio of at least 4.5:1, but text in this element has a contrast ratio of 4.34:1. Recommendation:  change background to #f6fafe."
+              },
+              {
+                "selector": "#page-home > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > div:nth-child(4) > div:nth-child(2) > span:nth-child(1)",
+                "html": "<span>4 Units</span>",
+                "message": "This element has insufficient contrast at this conformance level. Expected a contrast ratio of at least 4.5:1, but text in this element has a contrast ratio of 4.34:1. Recommendation:  change background to #f6fafe."
+              },
+              {
+                "selector": "#page-home > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > div:nth-child(4) > div:nth-child(2) > span:nth-child(2)",
+                "html": "<span>• Prof. Williams</span>",
+                "message": "This element has insufficient contrast at this conformance level. Expected a contrast ratio of at least 4.5:1, but text in this element has a contrast ratio of 4.34:1. Recommendation:  change background to #f6fafe."
+              },
+              {
+                "selector": "#page-home > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > div:nth-child(4) > div:nth-child(2) > span:nth-child(3)",
+                "html": "<span style=\"color: #10b981; font-weight: 700;\">12 Open</span>",
+                "message": "This element has insufficient contrast at this conformance level. Expected a contrast ratio of at least 4.5:1, but text in this element has a contrast ratio of 2.32:1. Recommendation:  change text colour to #000b08."
+              },
+              {
+                "selector": "#page-home > div:nth-child(3) > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1)",
+                "html": "<div class=\"timeline-month\" style=\"color: #059669;\">OCT</div>",
+                "message": "This element has insufficient contrast at this conformance level. Expected a contrast ratio of at least 4.5:1, but text in this element has a contrast ratio of 3.58:1. Recommendation:  change text colour to #000403."
+              },
+              {
+                "selector": "#page-home > div:nth-child(3) > div:nth-child(2) > div:nth-child(2) > div:nth-child(3) > div:nth-child(1) > div:nth-child(1)",
+                "html": "<div class=\"timeline-month\" style=\"color: #dc2626;\">NOV</div>",
+                "message": "This element has insufficient contrast at this conformance level. Expected a contrast ratio of at least 4.5:1, but text in this element has a contrast ratio of 4.41:1. Recommendation:  change background to #fff5f5."
+              }
+            ]
+          },
+          {
+            "rule": "WCAG2AA.Principle4.Guideline4_1.4_1_2.H91.InputText.Name",
+            "impact": "error",
+            "wcag": [
+              "4.1.2"
+            ],
+            "message": "This textinput element does not have a name available to an accessibility API. Valid names are: label element, title , aria-label , aria-labelledby .",
+            "count": 2,
+            "nodes": [
+              {
+                "selector": "#catalog-search",
+                "html": "<input type=\"text\" id=\"catalog-search\" class=\"search-input\" placeholder=\"Search by course code, title, professor, or keywords (e.g. 'CSE', 'Algorithms', 'AI')...\">",
+                "message": "This textinput element does not have a name available to an accessibility API. Valid names are: label element, title , aria-label , aria-labelledby ."
+              },
+              {
+                "selector": "#profile-table-search",
+                "html": "<input type=\"text\" id=\"profile-table-search\" class=\"table-search-input\" placeholder=\"Filter registered courses...\">",
+                "message": "This textinput element does not have a name available to an accessibility API. Valid names are: label element, title , aria-label , aria-labelledby ."
+              }
+            ]
+          },
+          {
+            "rule": "WCAG2AA.Principle1.Guideline1_3.1_3_1.F68",
+            "impact": "error",
+            "wcag": [
+              "1.3.1"
+            ],
+            "message": "This form field should be labelled in some way. Use the label element (either with a \"for\" attribute or wrapped around the form field), or \"title\", \"aria-label\" or \"aria-labelledby\" attributes as appropriate.",
+            "count": 2,
+            "nodes": [
+              {
+                "selector": "#catalog-search",
+                "html": "<input type=\"text\" id=\"catalog-search\" class=\"search-input\" placeholder=\"Search by course code, title, professor, or keywords (e.g. 'CSE', 'Algorithms', 'AI')...\">",
+                "message": "This form field should be labelled in some way. Use the label element (either with a \"for\" attribute or wrapped around the form field), or \"title\", \"aria-label\" or \"aria-labelledby\" attributes as appropriate."
+              },
+              {
+                "selector": "#profile-table-search",
+                "html": "<input type=\"text\" id=\"profile-table-search\" class=\"table-search-input\" placeholder=\"Filter registered courses...\">",
+                "message": "This form field should be labelled in some way. Use the label element (either with a \"for\" attribute or wrapped around the form field), or \"title\", \"aria-label\" or \"aria-labelledby\" attributes as appropriate."
+              }
+            ]
+          }
+        ],
+        "ignored_route_links": 0
+      },
+      "lighthouse": {
+        "score": 88,
+        "issues": [
+          {
+            "rule": "color-contrast",
+            "count": 19
+          },
+          {
+            "rule": "heading-order",
+            "count": 2
+          }
+        ]
+      },
+      "alfa": {
+        "issues": [
+          {
+            "rule": "sia-r69",
+            "wcag": [
+              "1.4.3",
+              "1.4.6"
+            ],
+            "help": "The highest possible contrast of the text is 4.23:1 which is\n        below the required contrast of 4.5:1",
+            "help_url": "https://alfa.siteimprove.com/rules/sia-r69",
+            "count": 20,
+            "nodes": [
+              {
+                "selector": "/html[1]/body[1]/header[1]/div[1]/div[1]/div[1]/div[1]/text()[1]",
+                "html": "MP",
+                "summary": "The highest possible contrast of the text is 4.23:1 which is below the required contrast of 4.5:1"
+              },
+              {
+                "selector": "/html[1]/body[1]/header[1]/div[1]/div[1]/div[1]/div[2]/span[2]/text()[1]",
+                "html": "Eligible • 3.88 GPA",
+                "summary": "The highest possible contrast of the text is 2.54:1 which is below the required contrast of 4.5:1"
+              },
+              {
+                "selector": "/html[1]/body[1]/main[1]/section[1]/div[3]/div[1]/div[2]/div[1]/div[1]/p[1]/text()[1]",
+                "html": "Agile development, CI/CD, and system architecture.",
+                "summary": "The highest possible contrast of the text is 4.34:1 which is below the required contrast of 4.5:1"
+              },
+              {
+                "selector": "/html[1]/body[1]/main[1]/section[1]/div[3]/div[1]/div[2]/div[1]/div[2]/span[1]/text()[1]",
+                "html": "4 Units",
+                "summary": "The highest possible contrast of the text is 4.34:1 which is below the required contrast of 4.5:1"
+              },
+              {
+                "selector": "/html[1]/body[1]/main[1]/section[1]/div[3]/div[1]/div[2]/div[1]/div[2]/span[2]/text()[1]",
+                "html": "• Prof. Gillespie",
+                "summary": "The highest possible contrast of the text is 4.34:1 which is below the required contrast of 4.5:1"
+              },
+              {
+                "selector": "/html[1]/body[1]/main[1]/section[1]/div[3]/div[1]/div[2]/div[1]/div[2]/span[3]/text()[1]",
+                "html": "8 Open",
+                "summary": "The highest possible contrast of the text is 2.32:1 which is below the required contrast of 4.5:1"
+              },
+              {
+                "selector": "/html[1]/body[1]/main[1]/section[1]/div[3]/div[1]/div[2]/div[2]/div[1]/p[1]/text()[1]",
+                "html": "End-to-end data analytics and distributed ML pipelines.",
+                "summary": "The highest possible contrast of the text is 4.34:1 which is below the required contrast of 4.5:1"
+              },
+              {
+                "selector": "/html[1]/body[1]/main[1]/section[1]/div[3]/div[1]/div[2]/div[2]/div[2]/span[1]/text()[1]",
+                "html": "4 Units",
+                "summary": "The highest possible contrast of the text is 4.34:1 which is below the required contrast of 4.5:1"
+              },
+              {
+                "selector": "/html[1]/body[1]/main[1]/section[1]/div[3]/div[1]/div[2]/div[2]/div[2]/span[2]/text()[1]",
+                "html": "• Prof. Eldridge",
+                "summary": "The highest possible contrast of the text is 4.34:1 which is below the required contrast of 4.5:1"
+              },
+              {
+                "selector": "/html[1]/body[1]/main[1]/section[1]/div[3]/div[1]/div[2]/div[2]/div[2]/span[3]/text()[1]",
+                "html": "10 Open",
+                "summary": "The highest possible contrast of the text is 2.32:1 which is below the required contrast of 4.5:1"
+              },
+              {
+                "selector": "/html[1]/body[1]/main[1]/section[1]/div[3]/div[1]/div[2]/div[3]/div[1]/p[1]/text()[1]",
+                "html": "Interactive prototyping, UX research, and heuristics.",
+                "summary": "The highest possible contrast of the text is 4.34:1 which is below the required contrast of 4.5:1"
+              },
+              {
+                "selector": "/html[1]/body[1]/main[1]/section[1]/div[3]/div[1]/div[2]/div[3]/div[2]/span[1]/text()[1]",
+                "html": "4 Units",
+                "summary": "The highest possible contrast of the text is 4.34:1 which is below the required contrast of 4.5:1"
+              },
+              {
+                "selector": "/html[1]/body[1]/main[1]/section[1]/div[3]/div[1]/div[2]/div[3]/div[2]/span[2]/text()[1]",
+                "html": "• Prof. Klemmer",
+                "summary": "The highest possible contrast of the text is 4.34:1 which is below the required contrast of 4.5:1"
+              },
+              {
+                "selector": "/html[1]/body[1]/main[1]/section[1]/div[3]/div[1]/div[2]/div[3]/div[2]/span[3]/text()[1]",
+                "html": "5 Open",
+                "summary": "The highest possible contrast of the text is 2.32:1 which is below the required contrast of 4.5:1"
+              },
+              {
+                "selector": "/html[1]/body[1]/main[1]/section[1]/div[3]/div[1]/div[2]/div[4]/div[1]/p[1]/text()[1]",
+                "html": "Probability distributions and stochastic foundations.",
+                "summary": "The highest possible contrast of the text is 4.34:1 which is below the required contrast of 4.5:1"
+              },
+              {
+                "selector": "/html[1]/body[1]/main[1]/section[1]/div[3]/div[1]/div[2]/div[4]/div[2]/span[1]/text()[1]",
+                "html": "4 Units",
+                "summary": "The highest possible contrast of the text is 4.34:1 which is below the required contrast of 4.5:1"
+              },
+              {
+                "selector": "/html[1]/body[1]/main[1]/section[1]/div[3]/div[1]/div[2]/div[4]/div[2]/span[2]/text()[1]",
+                "html": "• Prof. Williams",
+                "summary": "The highest possible contrast of the text is 4.34:1 which is below the required contrast of 4.5:1"
+              },
+              {
+                "selector": "/html[1]/body[1]/main[1]/section[1]/div[3]/div[1]/div[2]/div[4]/div[2]/span[3]/text()[1]",
+                "html": "12 Open",
+                "summary": "The highest possible contrast of the text is 2.32:1 which is below the required contrast of 4.5:1"
+              },
+              {
+                "selector": "/html[1]/body[1]/main[1]/section[1]/div[3]/div[2]/div[2]/div[2]/div[1]/div[1]/text()[1]",
+                "html": "OCT",
+                "summary": "The highest possible contrast of the text is 3.58:1 which is below the required contrast of 4.5:1"
+              },
+              {
+                "selector": "/html[1]/body[1]/main[1]/section[1]/div[3]/div[2]/div[2]/div[3]/div[1]/div[1]/text()[1]",
+                "html": "NOV",
+                "summary": "The highest possible contrast of the text is 4.41:1 which is below the required contrast of 4.5:1"
+              }
+            ]
+          }
+        ],
+        "needs_review": [
+          {
+            "rule": "sia-r69",
+            "wcag": [
+              "1.4.3",
+              "1.4.6"
+            ],
+            "help": "",
+            "help_url": "https://alfa.siteimprove.com/rules/sia-r69",
+            "count": 15,
+            "nodes": [
+              {
+                "selector": "/html[1]/body[1]/header[1]/div[1]/a[1]/div[2]/div[1]/text()[1]",
+                "html": "Triton",
+                "summary": ""
+              },
+              {
+                "selector": "/html[1]/body[1]/header[1]/div[1]/a[1]/div[2]/div[1]/span[1]/text()[1]",
+                "html": "Register",
+                "summary": ""
+              },
+              {
+                "selector": "/html[1]/body[1]/header[1]/div[1]/a[1]/div[2]/div[2]/text()[1]",
+                "html": "Fall Quarter 2026",
+                "summary": ""
+              },
+              {
+                "selector": "/html[1]/body[1]/header[1]/div[1]/ul[1]/li[2]/button[1]/span[1]/text()[1]",
+                "html": "Course Catalog",
+                "summary": ""
+              },
+              {
+                "selector": "/html[1]/body[1]/header[1]/div[1]/ul[1]/li[3]/button[1]/span[1]/text()[1]",
+                "html": "Registration",
+                "summary": ""
+              },
+              {
+                "selector": "/html[1]/body[1]/header[1]/div[1]/ul[1]/li[3]/button[1]/span[2]/text()[1]",
+                "html": "3",
+                "summary": ""
+              },
+              {
+                "selector": "/html[1]/body[1]/header[1]/div[1]/ul[1]/li[4]/button[1]/span[1]/text()[1]",
+                "html": "Student Profile",
+                "summary": ""
+              },
+              {
+                "selector": "/html[1]/body[1]/main[1]/section[1]/div[1]/div[1]/div[1]/text()[2]",
+                "html": "Enrollment Window Active • Fall Quarter 2026",
+                "summary": ""
+              },
+              {
+                "selector": "/html[1]/body[1]/main[1]/section[1]/div[1]/div[1]/h1[1]/text()[1]",
+                "html": "Empower Your Future with",
+                "summary": ""
+              },
+              {
+                "selector": "/html[1]/body[1]/main[1]/section[1]/div[1]/div[1]/h1[1]/span[1]/text()[1]",
+                "html": "Smart Course Planning",
+                "summary": ""
+              },
+              {
+                "selector": "/html[1]/body[1]/main[1]/section[1]/div[1]/div[1]/p[1]/text()[1]",
+                "html": "Discover interdisciplinary degree pathways, check prerequisite eligibility in real time, build balanced weekly schedules, and confirm your courses with zero friction.",
+                "summary": ""
+              },
+              {
+                "selector": "/html[1]/body[1]/main[1]/section[1]/div[1]/div[1]/div[2]/button[1]/text()[2]",
+                "html": "Explore Course Catalog",
+                "summary": ""
+              },
+              {
+                "selector": "/html[1]/body[1]/main[1]/section[1]/div[1]/div[1]/div[2]/button[3]/text()[2]",
+                "html": "My Weekly Schedule",
+                "summary": ""
+              },
+              {
+                "selector": "/html[1]/body[1]/main[1]/section[1]/div[4]/div[1]/h2[1]/text()[1]",
+                "html": "How Registration Works in 4 Easy Steps",
+                "summary": ""
+              },
+              {
+                "selector": "/html[1]/body[1]/main[1]/section[1]/div[4]/div[1]/p[1]/text()[1]",
+                "html": "Everything you need to secure your quarter classes smoothly.",
+                "summary": ""
+              }
+            ]
+          }
+        ]
+      },
+      "nu": {
+        "issues": [
+          {
+            "rule": "The heading “…” (with computed level 3) follows the heading “…” (with computed level 1), skipping 1 heading level.",
+            "wcag": [],
+            "message": "The heading “…” (with computed level 3) follows the heading “…” (with computed level 1), skipping 1 heading level.",
+            "count": 3,
+            "nodes": [
+              {
+                "selector": "<h3>",
+                "html": "<h3>",
+                "message": "The heading “h3” (with computed level 3) follows the heading “h1” (with computed level 1), skipping 1 heading level."
+              },
+              {
+                "selector": "<h3 class=\"course-code\">BENG 1",
+                "html": "<h3 class=\"course-code\">BENG 1",
+                "message": "The heading “h3” (with computed level 3) follows the heading “h1” (with computed level 1), skipping 1 heading level."
+              },
+              {
+                "selector": "<h3>",
+                "html": "<h3>",
+                "message": "The heading “h3” (with computed level 3) follows the heading “h1” (with computed level 1), skipping 1 heading level."
+              }
+            ]
+          },
+          {
+            "rule": "The heading “…” (with computed level 4) follows the heading “…” (with computed level 2), skipping 1 heading level.",
+            "wcag": [],
+            "message": "The heading “…” (with computed level 4) follows the heading “…” (with computed level 2), skipping 1 heading level.",
+            "count": 1,
+            "nodes": [
+              {
+                "selector": "<h4>Explor",
+                "html": "<h4>Explor",
+                "message": "The heading “h4” (with computed level 4) follows the heading “h2” (with computed level 2), skipping 1 heading level."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
